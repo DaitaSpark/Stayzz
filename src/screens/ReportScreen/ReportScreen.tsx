@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowLeft, Send, X } from 'lucide-react';
+import { ArrowLeft, Send } from 'lucide-react';
 import { StepProgress } from '@/components/StepProgress';
+import { TopBar } from '@/components/TopBar';
 import { Button } from '@/components/Button';
 import { useToast } from '@/components/useToast';
 import { emptyDraft, useUserStore } from '@/store/userStore';
@@ -104,14 +105,9 @@ export default function ReportScreen() {
   const verdictVariant = draft.verdict ?? 'primary';
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="glass sticky top-0 z-20 px-4 pb-3 pt-3 shadow-[0_1px_0_rgba(91,75,255,0.08)]">
-        <div className="mb-3 flex items-center gap-2">
-          <button type="button" onClick={requestClose} aria-label="Close rating" className="grid h-11 w-11 place-items-center rounded-full hover:bg-surface">
-            <X className="h-6 w-6" aria-hidden />
-          </button>
-          <p className="flex-1 text-center text-[13px] font-semibold text-ink-2">Step {step + 1} of {STEPS.length}</p>
-          <span className="w-11" />
-        </div>
+      <TopBar title="Rate a room" closeIcon backLabel="Close rating" onBack={requestClose} />
+      <header className="glass sticky top-14 z-20 px-4 pb-3 pt-2 shadow-[0_1px_0_rgba(91,75,255,0.08)]">
+        <p className="mb-2 text-center text-[13px] font-semibold text-ink-2">Step {step + 1} of {STEPS.length}</p>
         <StepProgress step={step + 1} total={STEPS.length} />
         <h1 ref={headingRef} tabIndex={-1} className="mt-4 font-display text-h1 font-bold outline-none">{def.title}</h1>
       </header>

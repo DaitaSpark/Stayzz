@@ -185,3 +185,11 @@ A 36-room floor is 18 columns, about 1,100px wide, so on a phone only a third wa
 - Detail screens keep the back arrow on the left with a centered title. Hero pages still keep the bar transparent until you scroll.
 - The report flow keeps its own step header.
 - Centering: both side slots take the width of the wider side, so the title is truly centered. If that would cut the title short (for example Room's three icons at 360px), the title sits slightly off-center instead of truncating.
+
+## D35 — One header on every screen; outlined, tinted tab bar (user decision, replaces parts of D34)
+- Every screen uses the same header: [back/close, where needed] Stayzz logo · centered title · "🏆 N pts" pill. The logo always links to Explore.
+- Room and Hotel page actions (Save, Compare, Share) moved out of the header into a row under the hero, so the header stays identical everywhere.
+- Search, the Rate flow and the success screen now use the standard header. The Rate step counter and progress bar sit in a sticky band below it.
+- Onboarding (the first-run intro) is the one exception. It already shows the full logo and has no points yet.
+- On narrow phones (≤360px), long titles truncate with "…". The full name is always shown in the hero just below.
+- Tab bar: lavender fill (#E6E2FF at 95%), a 1.5px brand-violet outline at 35% and a stronger drop shadow, so it stands apart from page content. Inactive labels darkened to ink-2 for contrast.

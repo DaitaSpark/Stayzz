@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Info } from 'lucide-react';
 import type { RoomSummary } from '@/data/types';
 import { ScoreRing } from '@/components/ScoreRing';
@@ -8,7 +9,7 @@ import { bandMeta } from '@/components/verdict';
 import { scoreBand } from '@/data/scoring';
 
 /** Verdict hero: big score, verdict badge, summary line, freshness. */
-export function RoomHero({ s, hotelName }: { s: RoomSummary; hotelName: string }) {
+export function RoomHero({ s, hotelName, actions }: { s: RoomSummary; hotelName: string; actions?: ReactNode }) {
   const empty = s.reportCount === 0;
   const glow = empty ? '#5B4BFF' : bandMeta(scoreBand(s.score)).hex;
   return (
@@ -37,6 +38,7 @@ export function RoomHero({ s, hotelName }: { s: RoomSummary; hotelName: string }
           <FreshnessLine s={s} />
         </p>
       )}
+      {actions}
     </section>
   );
 }

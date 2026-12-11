@@ -52,18 +52,7 @@ export default function RoomScreen() {
 
   return (
     <>
-      <TopBar
-        title={title}
-        actions={
-          s && (
-            <>
-              <SaveButton kind="room" id={roomId} name={title} />
-              <IconButton icon={<ArrowLeftRight className={cn('h-5 w-5', inCompare && 'text-brand')} aria-hidden />} label={inCompare ? `Remove ${title} from compare` : `Add ${title} to compare`} aria-pressed={inCompare} onClick={onCompare} />
-              <IconButton icon={<Share2 className="h-5 w-5" aria-hidden />} label={`Share ${title}`} onClick={() => share(`${title} at ${hotel?.name}`)} />
-            </>
-          )
-        }
-      />
+      <TopBar title={title} />
       {!s || !hotel ? (
         <div className="space-y-4 p-4" role="status" aria-label="Loading room">
           <Skeleton className="mx-auto h-28 w-28 rounded-full" />
@@ -72,7 +61,21 @@ export default function RoomScreen() {
         </div>
       ) : (
         <div className="pb-28">
-          <RoomHero s={s} hotelName={hotel.name} />
+          <RoomHero
+            s={s}
+            hotelName={hotel.name}
+            actions={
+              <div className="mt-4 flex items-center justify-center gap-3" role="group" aria-label="Room actions">
+                <span className="rounded-full bg-surface shadow-key"><SaveButton kind="room" id={roomId} name={title} /></span>
+                <span className="rounded-full bg-surface shadow-key">
+                  <IconButton icon={<ArrowLeftRight className={cn('h-5 w-5', inCompare && 'text-brand')} aria-hidden />} label={inCompare ? `Remove ${title} from compare` : `Add ${title} to compare`} aria-pressed={inCompare} onClick={onCompare} />
+                </span>
+                <span className="rounded-full bg-surface shadow-key">
+                  <IconButton icon={<Share2 className="h-5 w-5" aria-hidden />} label={`Share ${title}`} onClick={() => share(`${title} at ${hotel.name}`)} />
+                </span>
+              </div>
+            }
+          />
           <RoomFacts s={s} />
           {s.reportCount > 0 && (
             <>

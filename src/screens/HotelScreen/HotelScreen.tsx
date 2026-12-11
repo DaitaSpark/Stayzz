@@ -51,19 +51,20 @@ export default function HotelScreen() {
 
   return (
     <>
-      <TopBar
-        title={h?.name ?? 'Hotel'}
-        transparent
-        actions={(solid) =>
-          h && (
-            <>
-              <SaveButton kind="hotel" id={h.id} name={h.name} onDark={!solid} />
-              <IconButton icon={<Share2 className="h-5 w-5" aria-hidden />} label={`Share ${h.name}`} tone={solid ? 'default' : 'onDark'} onClick={() => share(h.name)} />
-            </>
-          )
-        }
-      />
-      {h ? <HotelHero hotel={h} /> : <Skeleton className="h-72 rounded-none" />}
+      <TopBar title={h?.name ?? 'Hotel'} transparent />
+      {h ? (
+        <HotelHero
+          hotel={h}
+          actions={
+            <div className="mt-3 flex gap-2" role="group" aria-label="Hotel actions">
+              <span className="rounded-full bg-white/15 ring-1 ring-white/25 backdrop-blur"><SaveButton kind="hotel" id={h.id} name={h.name} onDark /></span>
+              <span className="rounded-full bg-white/15 ring-1 ring-white/25 backdrop-blur">
+                <IconButton icon={<Share2 className="h-5 w-5" aria-hidden />} label={`Share ${h.name}`} tone="onDark" onClick={() => share(h.name)} />
+              </span>
+            </div>
+          }
+        />
+      ) : <Skeleton className="h-72 rounded-none" />}
       <Tabs tabs={TABS} value={tab} onChange={setTab} label="Hotel sections" idPrefix="hotel" />
       <div role="tabpanel" id={`hotel-panel-${tab}`} aria-labelledby={`hotel-tab-${tab}`} className="min-h-[50vh]">
         {h && tab === 'overview' && <OverviewTab hotel={h} onSeeAll={() => setTab('rooms')} />}

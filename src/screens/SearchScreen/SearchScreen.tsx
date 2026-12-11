@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { Building2, ChevronLeft, Clock, MapPin, SearchX } from 'lucide-react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { Building2, Clock, MapPin, SearchX } from 'lucide-react';
+import { TopBar } from '@/components/TopBar';
 import { SearchInput } from '@/components/SearchInput';
 import { SegmentedControl } from '@/components/SegmentedControl';
 import { HotelCard } from '@/components/HotelCard';
 import { RoomCard } from '@/components/RoomCard';
 import { EmptyState } from '@/components/EmptyState';
 import { Skeleton } from '@/components/Skeleton';
-import { IconButton } from '@/components/IconButton';
 import { useRepo } from '@/lib/useAsync';
 import { useSearchStore } from '@/store/searchStore';
 import * as repo from '@/data/repo';
@@ -18,7 +18,6 @@ type Seg = 'cities' | 'hotels' | 'rooms';
 /** S2 — Search: cities, hotels and room numbers. */
 export default function SearchScreen() {
   const [params, setParams] = useSearchParams();
-  const navigate = useNavigate();
   const [text, setText] = useState(params.get('q') ?? '');
   const q = params.get('q') ?? '';
   const recent = useSearchStore((s) => s.recent);
@@ -42,8 +41,8 @@ export default function SearchScreen() {
 
   return (
     <div>
-      <div className="sticky top-0 z-30 flex items-center gap-1 border-b border-white/70 glass px-2 py-2 ">
-        <IconButton icon={<ChevronLeft className="h-6 w-6" aria-hidden />} label="Back" onClick={() => navigate(-1)} />
+      <TopBar title="Search" />
+      <div className="sticky top-14 z-20 flex items-center gap-1 border-b border-white/70 glass px-4 py-2">
         <SearchInput
           className="flex-1"
           label="Search cities, hotels or room numbers"

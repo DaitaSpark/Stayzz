@@ -5,7 +5,7 @@ import { TopBar } from '@/components/TopBar';
 export default function NotFoundScreen() {
   return (
     <>
-      <TopBar title="" />
+      <TopBar title="Not found" />
       <div className="flex flex-col items-center px-6 pb-10 pt-6 text-center">
         <svg viewBox="0 0 200 260" className="h-64 w-auto" role="img" aria-label="A closed hotel door with a Do Not Disturb sign">
           <rect x="30" y="10" width="140" height="240" rx="6" fill="#ECEAFF" />

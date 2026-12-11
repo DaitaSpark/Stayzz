@@ -11,6 +11,7 @@ import { useReducedMotion } from '@/lib/useReducedMotion';
 import { useUserStore } from '@/store/userStore';
 import * as repo from '@/data/repo';
 import { Confetti } from './Confetti';
+import { TopBar } from '@/components/TopBar';
 
 interface SuccessState {
   result: SubmitResult;
@@ -35,7 +36,9 @@ export default function ReportSuccessScreen() {
   const room = repo.getRoomNow(result.report.roomId);
   const scheduled = result.report.status === 'scheduled';
   return (
-    <div className="relative min-h-dvh overflow-hidden px-4 pb-10 pt-12">
+    <>
+    <TopBar brand title="Rating submitted" />
+    <div className="relative min-h-dvh overflow-hidden px-4 pb-10 pt-6">
       {!reduce && <Confetti />}
       <h1 className="sr-only">Rating submitted</h1>
       <div className="text-center">
@@ -89,5 +92,6 @@ export default function ReportSuccessScreen() {
         <Button block size="lg" onClick={() => navigate('/', { replace: true })}>Done</Button>
       </div>
     </div>
+    </>
   );
 }

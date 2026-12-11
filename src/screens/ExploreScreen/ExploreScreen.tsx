@@ -2,14 +2,12 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Flame, RefreshCw, Search } from 'lucide-react';
 import { TopBar } from '@/components/TopBar';
-import { LevelPill } from '@/components/LevelPill';
 import { Section } from '@/components/Section';
 import { CityCard } from '@/components/CityCard';
 import { RoomCard } from '@/components/RoomCard';
 import { ReportCard } from '@/components/ReportCard';
 import { Skeleton } from '@/components/Skeleton';
 import { IconButton } from '@/components/IconButton';
-import { useUserStore } from '@/store/userStore';
 import { useRepo } from '@/lib/useAsync';
 import { usePullToRefresh } from '@/lib/usePullToRefresh';
 import * as repo from '@/data/repo';
@@ -19,7 +17,6 @@ import { cn } from '@/lib/cn';
 
 /** S1 — Explore / Home. */
 export default function ExploreScreen() {
-  const points = useUserStore((s) => s.points);
   const [shuffle, setShuffle] = useState(0);
   const cities = useRepo(() => repo.listCities(), []);
   const trend = useRepo(() => repo.trending(shuffle), [shuffle]);
@@ -32,7 +29,7 @@ export default function ExploreScreen() {
       <div className="flex justify-center overflow-hidden transition-all" style={{ height: pull.offset }} aria-hidden>
         <RefreshCw className={cn('mt-3 h-5 w-5 text-brand', pull.ready && 'animate-spin')} />
       </div>
-      <TopBar brand title="Explore" actions={<LevelPill points={points} compact />} />
+      <TopBar brand title="Explore" />
       <div className="px-4 pt-3">
         <h1 className="text-grad text-display">Where are you staying?</h1>
         <Link to="/search" aria-label="Search cities, hotels or room numbers" className="mt-3 flex h-12 items-center gap-3 rounded-btn border border-line bg-surface px-4 text-ink-3 shadow-card">
