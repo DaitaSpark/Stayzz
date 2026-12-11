@@ -20,15 +20,15 @@ export interface VerdictMeta {
 
 export const VERDICT: Record<Verdict | 'none', VerdictMeta> = {
   good: {
-    label: 'Good', emoji: '😎', icon: ThumbsUp, solid: 'bg-good-ink text-white', soft: 'bg-good-soft text-good-ink',
+    label: 'Good', emoji: '😎', icon: ThumbsUp, solid: 'bg-good-ink bg-good-grad text-white shadow-raised-sm', soft: 'bg-good-soft text-good-ink',
     text: 'text-good-ink', fill: 'bg-good', hex: '#12A16B', meaning: 'I’d ask for this room again.',
   },
   bad: {
-    label: 'Bad', emoji: '😕', icon: TriangleAlert, solid: 'bg-bad text-ink', soft: 'bg-bad-soft text-bad-ink',
+    label: 'Bad', emoji: '😕', icon: TriangleAlert, solid: 'bg-bad bg-bad-grad text-ink shadow-raised-sm', soft: 'bg-bad-soft text-bad-ink',
     text: 'text-bad-ink', fill: 'bg-bad', hex: '#E39B12', meaning: 'It was okay, but there’s a catch.',
   },
   ugly: {
-    label: 'Ugly', emoji: '🤢', icon: OctagonX, solid: 'bg-ugly-ink text-white', soft: 'bg-ugly-soft text-ugly-ink',
+    label: 'Ugly', emoji: '🤢', icon: OctagonX, solid: 'bg-ugly-ink bg-ugly-grad text-white shadow-raised-sm', soft: 'bg-ugly-soft text-ugly-ink',
     text: 'text-ugly-ink', fill: 'bg-ugly', hex: '#E0435A', meaning: 'Avoid. I’d ask to switch.',
   },
   none: {

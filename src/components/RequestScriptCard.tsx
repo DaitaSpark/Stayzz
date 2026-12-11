@@ -44,7 +44,7 @@ export function RequestScriptCard({ room, hotel, mode }: { room: RoomSummary; ho
         </Button>
         <a
           href={`mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`}
-          className="inline-flex h-11 shrink-0 items-center gap-2 rounded-btn border border-line bg-surface px-4 font-semibold text-ink"
+          className="inline-flex h-11 shrink-0 items-center gap-2 rounded-btn bg-surface bg-surface-grad shadow-key px-4 font-semibold text-ink"
         >
           <Mail className="h-4 w-4" aria-hidden />
           Email it

@@ -38,7 +38,7 @@ export function FloorPicker({ floors, value, onChange }: { floors: Array<{ floor
             }}
             className={cn(
               'flex h-14 w-12 shrink-0 flex-col items-center justify-center gap-1 rounded-2xl border font-display text-[17px] font-bold transition',
-              active ? 'border-brand bg-brand text-white shadow-float' : 'border-line bg-surface text-ink hover:border-ink-3',
+              active ? 'border-transparent bg-brand bg-brand-grad text-white shadow-raised -translate-y-0.5' : 'border-transparent bg-surface bg-surface-grad text-ink shadow-key hover:-translate-y-0.5',
             )}
           >
             {f.floor}

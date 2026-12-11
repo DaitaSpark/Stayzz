@@ -19,9 +19,9 @@ export function RoomFacts({ s }: { s: RoomSummary }) {
     ...r.near.map((n) => ({ icon: amenityIcon[n], label: `Near: ${NEAR_LABEL[n]}` })),
   ];
   return (
-    <ul className="scroll-x border-y border-line bg-surface py-3" aria-label="Room facts" tabIndex={0}>
+    <ul className="scroll-x py-3" aria-label="Room facts" tabIndex={0}>
       {facts.map((f) => (
-        <li key={f.label} className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-canvas px-3 py-1.5 text-[13px] font-medium">
+        <li key={f.label} className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-surface bg-surface-grad shadow-key px-3 py-1.5 text-[13px] font-medium">
           <f.icon className="h-4 w-4 text-ink-2" aria-hidden />
           {f.label}
         </li>

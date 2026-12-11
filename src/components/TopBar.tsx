@@ -38,7 +38,7 @@ export function TopBar({ title, onBack, actions, transparent, left, heading }: T
     <header
       className={cn(
         'sticky top-0 z-30 flex h-14 items-center gap-1 px-2 transition-colors',
-        solid ? 'border-b border-line bg-surface/95 text-ink backdrop-blur' : 'bg-transparent text-white',
+        solid ? 'border-b border-white/70 glass text-ink ' : 'bg-transparent text-white',
         transparent && '-mb-14',
       )}
     >

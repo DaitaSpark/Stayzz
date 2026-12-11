@@ -22,7 +22,7 @@ export default function RoomReportsScreen() {
   return (
     <>
       <TopBar heading title={room.data ? `Room ${room.data.room.number} · Reports` : 'Reports'} />
-      <div className="sticky top-14 z-20 space-y-2 border-b border-line bg-canvas/95 px-4 py-3 backdrop-blur">
+      <div className="sticky top-14 z-20 space-y-2 glass border-b border-white/60 px-4 py-3">
         <ChipGroup<Filter>
           label="Filter reports"
           single

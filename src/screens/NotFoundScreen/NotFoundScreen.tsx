@@ -25,7 +25,7 @@ export default function NotFoundScreen() {
         </svg>
         <h1 className="mt-6 font-display text-h1">This room doesn’t exist (yet).</h1>
         <p className="mt-2 text-ink-2">The link may be old, or nobody has reported it.</p>
-        <Link to="/" className="mt-6 inline-flex h-12 items-center rounded-btn bg-brand px-6 font-semibold text-white">Back to Explore</Link>
+        <Link to="/" className="mt-6 inline-flex h-12 items-center rounded-btn bg-brand bg-brand-grad shadow-raised transition active:translate-y-px active:shadow-pressed px-6 font-semibold text-white">Back to Explore</Link>
       </div>
     </>
   );

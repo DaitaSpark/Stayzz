@@ -31,7 +31,7 @@ export function LensSelector({ value, onChange }: { value: Lens; onChange: (l: L
             }}
             className={cn(
               'inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-[13px] font-semibold transition',
-              active ? 'border-ink bg-ink text-white' : 'border-line bg-surface text-ink-2 hover:border-ink-3',
+              active ? 'border-transparent bg-ink bg-night-grad text-white shadow-raised-sm' : 'border-transparent bg-surface bg-surface-grad text-ink-2 shadow-key hover:text-ink',
             )}
           >
             <l.icon className="h-4 w-4" aria-hidden />

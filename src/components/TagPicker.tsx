@@ -101,7 +101,7 @@ export function TagPicker({ verdict, existingTags, value, onChange, agreed, onAg
           >
             <label className="sr-only" htmlFor="custom-tag">Custom tag</label>
             <input id="custom-tag" autoFocus maxLength={24} value={text} onChange={(e) => setText(e.target.value)} placeholder="e.g. Noisy minibar" className="h-11 flex-1 rounded-btn border border-line px-3 outline-none focus:border-brand focus:ring-2 focus:ring-brand/25" />
-            <button type="submit" className="h-11 rounded-btn bg-brand px-4 font-semibold text-white">Add</button>
+            <button type="submit" className="h-11 rounded-btn bg-brand bg-brand-grad shadow-raised transition active:translate-y-px active:shadow-pressed px-4 font-semibold text-white">Add</button>
           </form>
         ) : (
           <button type="button" disabled={full} onClick={() => setAdding(true)} className="mt-2 inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-dashed border-ink-3 px-3.5 text-[13px] font-semibold text-ink-2 disabled:opacity-40">

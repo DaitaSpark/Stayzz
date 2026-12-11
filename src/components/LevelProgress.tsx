@@ -14,7 +14,7 @@ export function LevelProgress({ points, from, onDark }: { points: number; from?:
         <span className="tnum">{info.next ? `${points.toLocaleString()} / ${info.next.min.toLocaleString()} pts` : `${points.toLocaleString()} pts · max level`}</span>
       </div>
       <div
-        className={`h-2.5 overflow-hidden rounded-full ${onDark ? 'bg-white/25' : 'bg-line'}`}
+        className={`h-3 overflow-hidden rounded-full ${onDark ? 'bg-black/25 shadow-[inset_0_2px_4px_rgba(0,0,0,0.35)]' : 'bg-[#E9E6F6] shadow-sunken'}`}
         role="progressbar"
         aria-label={info.next ? `Progress to ${info.next.name}` : 'Max level'}
         aria-valuemin={0}
@@ -22,7 +22,7 @@ export function LevelProgress({ points, from, onDark }: { points: number; from?:
         aria-valuenow={Math.round(info.progress * 100)}
       >
         <motion.div
-          className={`h-full rounded-full ${onDark ? 'bg-white' : 'bg-brand'}`}
+          className={`h-full rounded-full ${onDark ? 'bg-[linear-gradient(90deg,#FFD66B,#FFFFFF)] shadow-[0_0_12px_rgba(255,214,107,0.8)]' : 'bg-brand-grad shadow-[0_0_10px_rgba(91,75,255,0.6)]'}`}
           initial={{ width: `${(reduce ? info.progress : start) * 100}%` }}
           animate={{ width: `${info.progress * 100}%` }}
           transition={{ duration: reduce ? 0 : 1, delay: reduce ? 0 : 0.4, ease: 'easeOut' }}

@@ -4,15 +4,25 @@ import { ScoreRing } from '@/components/ScoreRing';
 import { VerdictBadge } from '@/components/VerdictBadge';
 import { FreshnessLabel } from '@/components/FreshnessLabel';
 import { plural } from '@/lib/format';
+import { bandMeta } from '@/components/verdict';
+import { scoreBand } from '@/data/scoring';
 
 /** Verdict hero: big score, verdict badge, summary line, freshness. */
 export function RoomHero({ s, hotelName }: { s: RoomSummary; hotelName: string }) {
   const empty = s.reportCount === 0;
+  const glow = empty ? '#5B4BFF' : bandMeta(scoreBand(s.score)).hex;
   return (
-    <section className="flex flex-col items-center bg-surface px-4 pb-5 pt-2 text-center">
+    <section
+      className="relative isolate flex flex-col items-center overflow-hidden px-4 pb-6 pt-2 text-center"
+      style={{ backgroundImage: `radial-gradient(55% 45% at 50% 42%, ${glow}38 0%, transparent 70%), linear-gradient(180deg, #FFFFFF 0%, #F7F5FF 70%, #F4F2FC 100%)` }}
+    >
+      <span className="art-floor !opacity-60 [background-image:linear-gradient(rgba(91,75,255,0.10)_1px,transparent_1px),linear-gradient(90deg,rgba(91,75,255,0.10)_1px,transparent_1px)]" aria-hidden />
       <p className="text-[13px] font-semibold text-ink-2">{hotelName}</p>
       <h1 className="font-display text-display">Room {s.room.number}</h1>
-      <ScoreRing score={s.score} size="lg" className="mt-3" />
+      <div className="relative mt-3">
+        <span className="absolute -bottom-3 left-1/2 h-4 w-24 -translate-x-1/2 rounded-[50%] bg-ink/20 blur-md" aria-hidden />
+        <ScoreRing score={s.score} size="lg" />
+      </div>
       {s.confidence === 'low' && !empty && (
         <p className="mt-1 inline-flex items-center gap-1 text-[12px] font-semibold text-ink-2">
           <Info className="h-3.5 w-3.5" aria-hidden /> Low confidence — only {plural(s.reportCount, 'report')}

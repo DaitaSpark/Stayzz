@@ -33,7 +33,7 @@ export function TagChip({ tag, count, sentiment, onClick, selected, likelyFixed,
         : sent === 'positive'
           ? 'border-good/30 bg-good-soft text-good-ink'
           : 'border-ugly/25 bg-ugly-soft text-ugly-ink',
-    onClick && 'hover:brightness-[0.97] active:scale-[0.98]',
+    onClick && 'shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_2px_6px_-2px_rgba(20,18,43,0.18)] hover:brightness-[0.97] active:translate-y-px active:shadow-none',
   );
   const content = (
     <>

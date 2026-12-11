@@ -31,12 +31,12 @@ export function TabBar() {
       aria-label={t.dot ? `${t.label}, ${unread} unread` : t.label}
       className={({ isActive }) =>
         cn(
-          'relative flex min-h-[52px] flex-1 flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold',
-          isActive ? 'text-brand' : 'text-ink-3 hover:text-ink-2',
+          'group relative flex min-h-[52px] flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl text-[11px] font-semibold transition-colors',
+          isActive ? 'text-brand-ink' : 'text-ink-3 hover:text-ink-2',
         )
       }
     >
-      <span className="relative">
+      <span className="relative grid h-8 w-12 place-items-center rounded-full transition-all group-aria-[current=page]:bg-brand-soft group-aria-[current=page]:shadow-key group-aria-[current=page]:[&>svg]:drop-shadow-[0_2px_4px_rgba(91,75,255,0.45)]">
         {t.icon}
         {t.dot && <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-surface bg-ugly" aria-hidden />}
       </span>
@@ -46,20 +46,21 @@ export function TabBar() {
   return (
     <nav
       aria-label="Main"
-      className="fixed inset-x-0 bottom-0 z-40 mx-auto max-w-app border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur"
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-40 mx-auto max-w-app px-3 pb-[max(10px,env(safe-area-inset-bottom))]"
     >
-      <div className="flex items-end px-2">
+      <div className="glass pointer-events-auto flex items-end rounded-[28px] px-1.5 pb-1 shadow-float ring-1 ring-white/70">
         {left.map(renderTab)}
         <div className="flex flex-1 flex-col items-center">
           <button
             type="button"
             onClick={() => navigate('/report')}
             aria-label="Report a room"
-            className="-mt-7 flex h-[60px] w-[60px] items-center justify-center rounded-full bg-brand text-white shadow-float ring-4 ring-surface transition hover:bg-brand-ink active:scale-95"
+            className="relative -mt-8 flex h-[62px] w-[62px] items-center justify-center rounded-full bg-[radial-gradient(circle_at_32%_26%,#A79DFF_0%,#6A5BFF_38%,#3A2DD6_100%)] text-white shadow-glow ring-4 ring-white/90 transition hover:brightness-110 active:translate-y-0.5 active:scale-95"
           >
-            <Plus className="h-7 w-7" strokeWidth={2.5} aria-hidden />
+            <span className="pointer-events-none absolute inset-x-3 top-1.5 h-4 rounded-full bg-white/35 blur-[2px]" aria-hidden />
+            <Plus className="relative h-7 w-7 drop-shadow-[0_2px_2px_rgba(0,0,0,0.25)]" strokeWidth={2.75} aria-hidden />
           </button>
-          <span className="pb-1.5 pt-0.5 text-[11px] font-semibold text-brand" aria-hidden>
+          <span className="pb-1.5 pt-0.5 text-[11px] font-semibold text-brand-ink" aria-hidden>
             Report
           </span>
         </div>

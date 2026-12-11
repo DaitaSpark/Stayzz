@@ -66,7 +66,7 @@ export function BottomSheet({ open, onClose, title, children }: BottomSheetProps
       {open && (
         <div className="fixed inset-0 z-[60] mx-auto flex max-w-app flex-col justify-end">
           <motion.div
-            className="absolute inset-0 bg-ink/50"
+            className="absolute inset-0 bg-ink/45 backdrop-blur-[3px]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -80,7 +80,7 @@ export function BottomSheet({ open, onClose, title, children }: BottomSheetProps
             aria-labelledby={title ? titleId : undefined}
             aria-label={title ? undefined : 'Sheet'}
             tabIndex={-1}
-            className="relative max-h-[88dvh] overflow-y-auto rounded-t-sheet bg-surface pb-[max(16px,env(safe-area-inset-bottom))] shadow-float outline-none"
+            className="relative max-h-[88dvh] overflow-y-auto rounded-t-sheet bg-surface bg-surface-grad pb-[max(16px,env(safe-area-inset-bottom))] shadow-[0_-1px_0_rgba(255,255,255,0.9),0_-20px_50px_-10px_rgba(20,18,43,0.35)] outline-none"
             initial={reduce ? { opacity: 0 } : { y: '100%' }}
             animate={reduce ? { opacity: 1 } : { y: 0 }}
             exit={reduce ? { opacity: 0 } : { y: '100%' }}
@@ -90,8 +90,8 @@ export function BottomSheet({ open, onClose, title, children }: BottomSheetProps
             dragElastic={{ top: 0, bottom: 0.6 }}
             onDragEnd={onDragEnd}
           >
-            <div className="sticky top-0 z-10 bg-surface px-4 pt-2">
-              <div className="mx-auto mb-1 h-1.5 w-10 rounded-full bg-line" aria-hidden />
+            <div className="glass sticky top-0 z-10 px-4 pt-2">
+              <div className="mx-auto mb-1 h-1.5 w-10 rounded-full bg-[#D9D5EC] shadow-sunken" aria-hidden />
               <div className="flex min-h-[44px] items-center justify-between gap-2">
                 <h2 id={titleId} className="text-h3">
                   {title}

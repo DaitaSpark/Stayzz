@@ -42,7 +42,7 @@ export default function SearchScreen() {
 
   return (
     <div>
-      <div className="sticky top-0 z-30 flex items-center gap-1 border-b border-line bg-surface/95 px-2 py-2 backdrop-blur">
+      <div className="sticky top-0 z-30 flex items-center gap-1 border-b border-white/70 glass px-2 py-2 ">
         <IconButton icon={<ChevronLeft className="h-6 w-6" aria-hidden />} label="Back" onClick={() => navigate(-1)} />
         <SearchInput
           className="flex-1"
@@ -64,7 +64,7 @@ export default function SearchScreen() {
               <h2 className="mb-2 text-micro-up text-ink-2">Recent searches</h2>
               <div className="flex flex-wrap gap-2">
                 {recent.map((r) => (
-                  <button key={r} type="button" onClick={() => { setText(r); commit(r); }} className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-[13px] font-semibold text-ink-2">
+                  <button key={r} type="button" onClick={() => { setText(r); commit(r); }} className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-surface bg-surface-grad shadow-key px-3 text-[13px] font-semibold text-ink-2">
                     <Clock className="h-3.5 w-3.5" aria-hidden /> {r}
                   </button>
                 ))}

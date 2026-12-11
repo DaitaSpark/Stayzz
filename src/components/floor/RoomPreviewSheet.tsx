@@ -48,13 +48,13 @@ export function RoomPreviewSheet({ room: s, lens, onClose }: { room: RoomSummary
           )}
           <div className="flex gap-2">
             {s.reportCount > 0 ? (
-              <Link to={`/room/${s.room.id}`} className="inline-flex h-12 flex-1 items-center justify-center gap-1 rounded-btn bg-brand font-semibold text-white">
+              <Link to={`/room/${s.room.id}`} className="inline-flex h-12 flex-1 items-center justify-center gap-1 rounded-btn bg-brand bg-brand-grad shadow-raised transition active:translate-y-px active:shadow-pressed font-semibold text-white">
                 Open room <ChevronRight className="h-5 w-5" aria-hidden />
               </Link>
             ) : null}
             <Link
               to={`/report?roomId=${s.room.id}`}
-              className={s.reportCount > 0 ? 'inline-flex h-12 items-center gap-2 rounded-btn border border-line px-4 font-semibold text-ink' : 'inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-btn bg-brand font-semibold text-white'}
+              className={s.reportCount > 0 ? 'inline-flex h-12 items-center gap-2 rounded-btn border border-line px-4 font-semibold text-ink' : 'inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-btn bg-brand bg-brand-grad shadow-raised transition active:translate-y-px active:shadow-pressed font-semibold text-white'}
             >
               <PenLine className="h-4 w-4" aria-hidden /> Report
             </Link>

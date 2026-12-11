@@ -103,8 +103,8 @@ export default function ReportScreen() {
   const Step = def.Component;
   const verdictVariant = draft.verdict ?? 'primary';
   return (
-    <div className="flex min-h-dvh flex-col bg-canvas">
-      <header className="sticky top-0 z-20 bg-canvas/95 px-4 pb-3 pt-3 backdrop-blur">
+    <div className="flex min-h-dvh flex-col">
+      <header className="glass sticky top-0 z-20 px-4 pb-3 pt-3 shadow-[0_1px_0_rgba(91,75,255,0.08)]">
         <div className="mb-3 flex items-center gap-2">
           <button type="button" onClick={requestClose} aria-label="Close report" className="grid h-11 w-11 place-items-center rounded-full hover:bg-surface">
             <X className="h-6 w-6" aria-hidden />
@@ -128,7 +128,7 @@ export default function ReportScreen() {
           </motion.div>
         </AnimatePresence>
       </div>
-      <footer className="fixed inset-x-0 bottom-0 z-20 mx-auto max-w-app border-t border-line bg-surface/95 px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 backdrop-blur">
+      <footer className="fixed inset-x-0 bottom-0 z-20 mx-auto max-w-app border-t border-white/70 glass px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 ">
         {def.optional && (
           <button type="button" onClick={next} className="mb-2 block w-full text-center text-[14px] font-semibold text-brand">Skip this step</button>
         )}

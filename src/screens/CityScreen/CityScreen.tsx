@@ -53,7 +53,7 @@ export default function CityScreen() {
         <Skeleton className="h-48 rounded-none" />
       )}
 
-      <div className="sticky top-14 z-20 space-y-2 border-b border-line bg-canvas/95 px-4 py-3 backdrop-blur">
+      <div className="sticky top-14 z-20 space-y-2 glass border-b border-white/60 px-4 py-3">
         <div className="flex items-center gap-2">
           <Select label="Sort" value={sort} onChange={setSort} options={SORTS} className="flex-1" />
           <SegmentedControl<'list' | 'map'>

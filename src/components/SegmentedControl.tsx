@@ -34,7 +34,7 @@ export function SegmentedControl<T extends string>({
     refs.current[next]?.focus();
   };
   return (
-    <div role="radiogroup" aria-label={label} className={cn('flex rounded-btn bg-line/60 p-1', className)}>
+    <div role="radiogroup" aria-label={label} className={cn('flex rounded-btn bg-[#E9E6F6] p-1 shadow-sunken', className)}>
       {options.map((o, i) => {
         const active = o.value === value;
         return (
@@ -51,7 +51,7 @@ export function SegmentedControl<T extends string>({
             className={cn(
               'flex flex-1 items-center justify-center gap-1.5 rounded-[11px] font-semibold transition',
               size === 'sm' ? 'min-h-[36px] text-[13px]' : 'min-h-[40px] text-[14px]',
-              active ? 'bg-surface text-ink shadow-card' : 'text-ink-2 hover:text-ink',
+              active ? 'bg-surface bg-surface-grad text-ink shadow-key' : 'text-ink-2 hover:text-ink',
             )}
           >
             {o.label}

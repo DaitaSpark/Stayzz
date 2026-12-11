@@ -102,7 +102,7 @@ export default function RoomScreen() {
             <Section title="Latest reports" id="h-reports">
               <div className="space-y-3 px-4">
                 {reports.data ? reports.data.slice(0, 3).map((r) => <ReportCard key={r.id} report={r} />) : <Skeleton className="h-40 rounded-card" />}
-                <Link to={`/room/${roomId}/reports`} className="flex min-h-[48px] items-center justify-center gap-1 rounded-btn border border-line bg-surface font-semibold text-brand">
+                <Link to={`/room/${roomId}/reports`} className="flex min-h-[48px] items-center justify-center gap-1 rounded-btn bg-surface bg-surface-grad shadow-key font-semibold text-brand">
                   See all {s.reportCount} reports <ChevronRight className="h-4 w-4" aria-hidden />
                 </Link>
               </div>
@@ -111,9 +111,9 @@ export default function RoomScreen() {
         </div>
       )}
       {s && (
-        <div className="fixed inset-x-0 bottom-0 z-30 mx-auto flex max-w-app items-center gap-3 border-t border-line bg-surface/95 px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 backdrop-blur">
+        <div className="fixed inset-x-0 bottom-0 z-30 mx-auto flex max-w-app items-center gap-3 border-t border-white/70 glass px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 ">
           <span className="text-[14px] font-semibold text-ink-2">Stayed here?</span>
-          <Link to={`/report?roomId=${roomId}`} className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-btn bg-brand font-semibold text-white">
+          <Link to={`/report?roomId=${roomId}`} className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-btn bg-brand bg-brand-grad shadow-raised transition active:translate-y-px active:shadow-pressed font-semibold text-white">
             <PenLine className="h-5 w-5" aria-hidden /> Report this room
           </Link>
         </div>

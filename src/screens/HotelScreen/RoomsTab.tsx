@@ -86,7 +86,7 @@ export function RoomsTab({ hotel }: { hotel: HotelWithStats }) {
             title={`No reports for Room ${exact.room.number} yet — be the first`}
             body="First report for a room earns a +50 pts bonus."
             action={
-              <Link to={`/report?hotelId=${hotel.id}&room=${exact.room.number}`} className="inline-flex h-11 items-center rounded-btn bg-brand px-4 font-semibold text-white">
+              <Link to={`/report?hotelId=${hotel.id}&room=${exact.room.number}`} className="inline-flex h-11 items-center rounded-btn bg-brand bg-brand-grad shadow-raised transition active:translate-y-px active:shadow-pressed px-4 font-semibold text-white">
                 Report Room {exact.room.number}
               </Link>
             }

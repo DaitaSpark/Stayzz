@@ -46,7 +46,8 @@ export function ChipGroup<T extends string>({
             onClick={() => toggle(o.value)}
             className={cn(
               'inline-flex min-h-[36px] items-center gap-1.5 rounded-full border px-3.5 text-[13px] font-semibold transition',
-              on ? 'border-brand bg-brand-soft text-brand-ink' : 'border-line bg-surface text-ink-2 hover:border-ink-3',
+              on ? 'border-brand/40 bg-brand-soft text-brand-ink shadow-[inset_0_1px_0_#fff,0_4px_12px_-4px_rgba(91,75,255,0.45)]' : 'border-transparent bg-surface bg-surface-grad text-ink-2 shadow-key hover:text-ink',
+              'active:translate-y-px',
               disabled && 'opacity-40',
             )}
           >

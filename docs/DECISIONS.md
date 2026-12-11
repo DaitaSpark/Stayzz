@@ -164,3 +164,12 @@ A 36-room floor is 18 columns, about 1,100px wide, so on a phone only a third wa
 - **Landmarks:** the demo banner is now an `<aside aria-label="Demo notice">`. The horizontally scrolling Room facts strip is focusable, so keyboard users can scroll it.
 - The Explore search link has an explicit accessible name.
 - **Removed the temporary `/debug` data screen** (Phase 1 sanity check), so the demo has no developer pages.
+
+## D32 — Visual refresh: depth & "3D" mobile look (post-Phase 7, user request)
+- **Tokens** (`tailwind.config.ts`): layered `card`/`lift`/`float` shadows (top highlight, contact shadow and tinted ambient). New `raised`, `raised-sm`, `key`, `pressed`, `sunken` and `glow` shadows for tactile controls. Gradient fills `brand-grad`, `good-grad`, `bad-grad`, `ugly-grad`, `night-grad` and `surface-grad`. Gradient start colors are chosen so white text stays ≥ 4.5:1 across the whole fill (brand starts at #6556FF ≈ 4.9:1).
+- **Surfaces:** the app column has a soft fixed mesh gradient. On desktop it floats on a dark aurora "stage" with a violet glow. Sticky bars, the report header/footer and sheet headers are frosted glass.
+- **Navigation:** the tab bar is a floating glass dock. The Report FAB is a glossy sphere with a glow, and the active tab sits in a raised pill.
+- **Controls:** buttons are raised keys that press in (`translate-y-px` plus an inset shadow). Segmented controls are a sunken track with a raised thumb. Chips, floor and lens pickers get key shadows.
+- **3D moments:** floor-map tiles are extruded blocks with a glossy top and a dark lip, and they sink when pressed. Hero and gradient art get a perspective grid "floor" and a light sweep. The room hero has a band-colored glow and a pedestal shadow under the score ring. The score arc glows in its band color over a domed dial. Badges are domed medallions, and the level bar glows.
+- **Motion:** interactive cards lift on hover (pointer devices only) and press in on tap. All transitions are covered by the existing reduce-motion rules.
+- Re-verified after the change: axe shows 0 violations on 19 screens, the 23 scripted journey checks pass, there is no horizontal overflow at 360/390/430/1280, and the keyboard focus-ring check passes.

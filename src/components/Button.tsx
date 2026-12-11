@@ -14,14 +14,14 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variants: Record<ButtonVariant, string> = {
-  primary: 'bg-brand text-white hover:bg-brand-ink active:bg-brand-ink',
-  secondary: 'bg-surface text-ink border border-line hover:bg-canvas',
+  primary: 'bg-brand bg-brand-grad text-white shadow-raised hover:brightness-110 active:shadow-pressed',
+  secondary: 'bg-surface bg-surface-grad text-ink shadow-key hover:brightness-[0.98] active:shadow-sunken',
   ghost: 'bg-transparent text-brand hover:bg-brand-soft',
-  danger: 'bg-ugly-ink text-white hover:brightness-95',
-  good: 'bg-good-ink text-white hover:brightness-95',
-  bad: 'bg-bad text-ink hover:brightness-95',
-  ugly: 'bg-ugly-ink text-white hover:brightness-95',
-  light: 'bg-white text-brand-ink hover:bg-white/90',
+  danger: 'bg-ugly-ink bg-ugly-grad text-white shadow-raised-sm hover:brightness-110 active:shadow-pressed',
+  good: 'bg-good-ink bg-good-grad text-white shadow-raised-sm hover:brightness-110 active:shadow-pressed',
+  bad: 'bg-bad bg-bad-grad text-ink shadow-raised-sm hover:brightness-105 active:shadow-pressed',
+  ugly: 'bg-ugly-ink bg-ugly-grad text-white shadow-raised-sm hover:brightness-110 active:shadow-pressed',
+  light: 'bg-white text-brand-ink shadow-key hover:bg-white/90 active:shadow-sunken',
 };
 
 const sizes: Record<ButtonSize, string> = {
@@ -42,7 +42,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       className={cn(
-        'inline-flex select-none items-center justify-center rounded-btn transition',
+        'inline-flex select-none items-center justify-center rounded-btn transition active:translate-y-px',
+        'disabled:shadow-none disabled:active:translate-y-0',
         'disabled:cursor-not-allowed disabled:opacity-50',
         sizes[size],
         variants[variant],

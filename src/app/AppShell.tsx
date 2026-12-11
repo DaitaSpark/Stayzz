@@ -37,7 +37,7 @@ export function AppShell() {
   return (
     <div
       className={cn(
-        'relative mx-auto min-h-[100dvh] max-w-app bg-canvas sm:shadow-[0_0_60px_rgba(20,18,43,0.12)]',
+        'app-canvas relative mx-auto min-h-[100dvh] max-w-app sm:shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_30px_120px_-20px_rgba(91,75,255,0.55)]',
         reduceMotion && 'reduce-motion',
       )}
     >

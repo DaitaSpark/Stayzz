@@ -12,7 +12,7 @@ export function Avatar({ handle, size = 36, className }: { handle: string; size?
     <span
       aria-hidden
       className={cn('inline-flex shrink-0 items-center justify-center font-display font-bold text-white', className)}
-      style={{ width: size, height: size, background: COLORS[h % COLORS.length], borderRadius: RADII[(h >> 3) % RADII.length], fontSize: size * 0.38 }}
+      style={{ width: size, height: size, backgroundColor: COLORS[h % COLORS.length], backgroundImage: 'linear-gradient(160deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 45%, rgba(0,0,0,.12) 100%)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,.35), inset 0 -2px 0 rgba(0,0,0,.15), 0 4px 10px -3px rgba(20,18,43,.35)', borderRadius: RADII[(h >> 3) % RADII.length], fontSize: size * 0.38 }}
     >
       {initials}
     </span>

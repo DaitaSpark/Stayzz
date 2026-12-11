@@ -28,7 +28,7 @@ export function UpcomingStayCard() {
         </GradientArt>
         <div className="flex items-center justify-between gap-2 p-3">
           <p className="text-[13px] text-ink-2">Know which room to ask for.</p>
-          <Link to={`/hotel/${hotel.id}`} className="inline-flex min-h-[40px] items-center gap-1 rounded-btn bg-brand px-3 text-[14px] font-semibold text-white">
+          <Link to={`/hotel/${hotel.id}`} className="inline-flex min-h-[40px] items-center gap-1 rounded-btn bg-brand bg-brand-grad shadow-raised transition active:translate-y-px active:shadow-pressed px-3 text-[14px] font-semibold text-white">
             Best rooms <ChevronRight className="h-4 w-4" aria-hidden />
           </Link>
         </div>

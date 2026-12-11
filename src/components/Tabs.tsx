@@ -28,7 +28,7 @@ export function Tabs<T extends string>({
     refs.current[next]?.focus();
   };
   return (
-    <div className="sticky top-14 z-20 border-b border-line bg-surface/95 backdrop-blur">
+    <div className="sticky top-14 z-20 border-b border-white/70 glass ">
       <div role="tablist" aria-label={label} className="scroll-x gap-1 px-2 pb-0">
         {tabs.map((t, i) => {
           const active = t.id === value;

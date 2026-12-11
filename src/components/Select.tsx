@@ -29,7 +29,7 @@ export function Select<T extends string>({
           id={id}
           value={value}
           onChange={(e) => onChange(e.target.value as T)}
-          className="h-10 w-full appearance-none rounded-full border border-line bg-surface pl-3.5 pr-9 text-[13px] font-semibold text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/25"
+          className="h-10 w-full appearance-none rounded-full bg-surface bg-surface-grad shadow-key pl-3.5 pr-9 text-[13px] font-semibold text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/25"
         >
           {options.map((o) => (
             <option key={o.value} value={o.value}>

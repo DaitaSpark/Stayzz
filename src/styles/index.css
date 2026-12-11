@@ -8,9 +8,14 @@
     text-size-adjust: 100%;
   }
   body {
-    @apply bg-[#E9E7F5] font-sans text-body text-ink antialiased;
-    background-image: radial-gradient(circle at 20% 0%, #ECEAFF 0, transparent 50%),
-      radial-gradient(circle at 100% 100%, #E3F6EE 0, transparent 40%);
+    @apply font-sans text-body text-ink antialiased;
+    /* Desktop "stage": the phone column floats over a deep aurora. */
+    background-color: #0F0C2E;
+    background-image: radial-gradient(60% 50% at 15% 10%, rgba(123, 108, 255, 0.55) 0, transparent 70%),
+      radial-gradient(50% 45% at 90% 85%, rgba(18, 161, 107, 0.35) 0, transparent 70%),
+      radial-gradient(40% 40% at 85% 15%, rgba(224, 67, 90, 0.30) 0, transparent 70%),
+      linear-gradient(160deg, #1B1650 0%, #0F0C2E 60%, #0A0820 100%);
+    background-attachment: fixed;
     min-height: 100dvh;
   }
   h1, h2, h3 {
@@ -32,6 +37,9 @@
 @layer components {
   /** Hero header motif: night→brand gradient with a grid of "windows", a few lit. */
   .hero-windows {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     background-color: #1E1A4D;
     background-image:
       radial-gradient(circle, rgba(255, 214, 107, 0.95) 1.6px, transparent 2px),
@@ -40,8 +48,62 @@
     background-size: 73px 41px, 14px 14px, 100% 100%;
     background-position: 9px 6px, 0 0, 0 0;
   }
+  .hero-windows::before {
+    content: '';
+    position: absolute;
+    inset: 55% -40% -10% -40%;
+    z-index: -1;
+    pointer-events: none;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+    background-size: 44px 44px;
+    transform: perspective(420px) rotateX(62deg);
+    transform-origin: top center;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 35%, #000 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 35%, #000 100%);
+  }
   .card {
-    @apply rounded-card bg-surface shadow-card;
+    @apply rounded-card bg-surface bg-surface-grad shadow-card;
+  }
+  /** App column background: soft mesh gradient that stays put while content scrolls. */
+  .app-canvas {
+    isolation: isolate;
+    background-color: #F4F2FC;
+  }
+  .app-canvas::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    margin: 0 auto;
+    max-width: 480px;
+    z-index: -1;
+    pointer-events: none;
+    background-image: radial-gradient(70% 40% at 0% 0%, rgba(133, 118, 255, 0.20) 0, transparent 70%),
+      radial-gradient(60% 35% at 100% 30%, rgba(76, 201, 240, 0.14) 0, transparent 70%),
+      radial-gradient(70% 40% at 20% 100%, rgba(18, 161, 107, 0.12) 0, transparent 70%),
+      linear-gradient(180deg, #F7F5FF 0%, #F1EFFA 100%);
+  }
+  /** Frosted glass surface (tab bar, top bar, sheets). */
+  .glass {
+    background-color: rgba(255, 255, 255, 0.72);
+    -webkit-backdrop-filter: blur(20px) saturate(170%);
+    backdrop-filter: blur(20px) saturate(170%);
+  }
+  .glass-dark {
+    background-color: rgba(20, 18, 43, 0.78);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+  }
+  /** Glossy top highlight for solid colored chips/buttons (keeps the text area's color unchanged). */
+  .gloss {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 45%);
+  }
+  /** Gradient text for display headlines. */
+  .text-grad {
+    background: linear-gradient(100deg, #14122B 0%, #3A2DD6 60%, #5B4BFF 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
   .scroll-x {
     @apply flex gap-3 overflow-x-auto px-4 pb-2;
@@ -57,6 +119,42 @@
   .text-micro-up {
     @apply text-micro uppercase;
   }
+}
+
+/* Tactile depth: interactive cards lift on hover (pointer devices) and press in on tap. */
+a[class*='shadow-card'],
+button[class*='shadow-card'],
+a.card,
+button.card,
+.card-interactive {
+  transition: transform 160ms ease, box-shadow 160ms ease;
+  will-change: transform;
+}
+@media (hover: hover) {
+  a[class*='shadow-card']:hover,
+  button[class*='shadow-card']:hover,
+  a.card:hover,
+  button.card:hover,
+  .card-interactive:hover {
+    transform: translateY(-2px);
+    box-shadow: theme('boxShadow.lift');
+  }
+}
+a[class*='shadow-card']:active,
+button[class*='shadow-card']:active,
+a.card:active,
+button.card:active,
+.card-interactive:has(a:active) {
+  transform: translateY(1px) scale(0.985);
+  box-shadow: theme('boxShadow.key');
+}
+
+/* Text fields sit slightly sunken into the surface. */
+input[type='text'],
+input[type='search'],
+input:not([type]),
+textarea {
+  box-shadow: inset 0 2px 4px rgba(20, 18, 43, 0.06);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -79,4 +177,19 @@
   outline: 3px solid #5B4BFF;
   outline-offset: 3px;
   border-radius: 9999px;
+}
+
+/* Perspective grid floor used inside gradient art blocks (hero, city & hotel cards). */
+.art-floor {
+  position: absolute;
+  inset: 50% -50% -20% -50%;
+  z-index: -10;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+  background-size: 36px 36px;
+  transform: perspective(300px) rotateX(62deg);
+  transform-origin: top center;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 65%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 65%);
 }

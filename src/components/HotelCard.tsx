@@ -11,7 +11,7 @@ import { cn } from '@/lib/cn';
 /** Hotel summary card: art, name, neighborhood, price, score ring, G/B/U bar, best room. */
 export function HotelCard({ hotel, variant = 'list' }: { hotel: HotelWithStats; variant?: 'list' | 'compact' }) {
   return (
-    <div className={cn('card relative overflow-hidden', variant === 'compact' && 'w-[260px] shrink-0')}>
+    <div className={cn('card card-interactive relative overflow-hidden', variant === 'compact' && 'w-[260px] shrink-0')}>
       <Link to={`/hotel/${hotel.id}`} className="block focus-visible:outline-offset-[-3px]">
         <GradientArt colors={hotel.gradient} className={variant === 'list' ? 'h-24' : 'h-16'} />
         <div className="flex gap-3 p-4">

@@ -35,7 +35,7 @@ export default function ReportSuccessScreen() {
   const room = repo.getRoomNow(result.report.roomId);
   const scheduled = result.report.status === 'scheduled';
   return (
-    <div className="relative min-h-dvh overflow-hidden bg-canvas px-4 pb-10 pt-12">
+    <div className="relative min-h-dvh overflow-hidden px-4 pb-10 pt-12">
       {!reduce && <Confetti />}
       <h1 className="sr-only">Report submitted</h1>
       <div className="text-center">

@@ -80,9 +80,9 @@ export default function CompareScreen() {
               <caption className="sr-only">Room comparison. Best value in each row is highlighted and marked “best”.</caption>
               <thead>
                 <tr>
-                  <th scope="col" className="sticky left-0 z-10 w-[104px] bg-canvas p-2 text-left text-[12px] font-semibold text-ink-2">Room</th>
+                  <th scope="col" className="sticky left-0 z-10 w-[104px] bg-[#F4F2FC] p-2 text-left text-[12px] font-semibold text-ink-2">Room</th>
                   {list.map((s) => (
-                    <th key={s.room.id} scope="col" className="w-[132px] bg-canvas p-2 text-left align-top">
+                    <th key={s.room.id} scope="col" className="w-[132px] bg-[#F4F2FC] p-2 text-left align-top">
                       <Link to={`/room/${s.room.id}`} className="font-display text-h3 text-ink underline-offset-2 hover:underline">{s.room.number}</Link>
                       <p className="truncate text-[11px] font-medium text-ink-2">{repo.getHotelNow(s.room.hotelId)?.name}</p>
                       <button type="button" onClick={() => remove(s.room.id)} className="mt-1 inline-flex min-h-[32px] items-center gap-1 text-[12px] font-semibold text-ugly-ink" aria-label={`Remove room ${s.room.number}`}>
@@ -91,7 +91,7 @@ export default function CompareScreen() {
                     </th>
                   ))}
                   {list.length < 3 && (
-                    <th scope="col" className="w-[120px] bg-canvas p-2 align-top">
+                    <th scope="col" className="w-[120px] bg-[#F4F2FC] p-2 align-top">
                       <button type="button" onClick={() => setAdding(true)} className="flex h-20 w-full flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-brand/40 text-[13px] font-semibold text-brand">
                         <Plus className="h-5 w-5" aria-hidden /> Add room
                       </button>
@@ -107,7 +107,7 @@ export default function CompareScreen() {
                   const unique = max !== null && nums.filter((v) => v === max).length < nums.length;
                   return (
                     <tr key={row.label}>
-                      <th scope="row" className="sticky left-0 z-10 border-t border-line bg-canvas p-2 text-left text-[12px] font-semibold text-ink-2">{row.label}</th>
+                      <th scope="row" className="sticky left-0 z-10 border-t border-line bg-[#F4F2FC] p-2 text-left text-[12px] font-semibold text-ink-2">{row.label}</th>
                       {list.map((s, i) => {
                         const isBest = unique && vals[i] === max;
                         return (
@@ -125,7 +125,7 @@ export default function CompareScreen() {
             </table>
           </div>
           {best && bestHotel && (
-            <div className="fixed inset-x-0 bottom-0 z-30 mx-auto max-w-app border-t border-line bg-surface/95 px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 backdrop-blur">
+            <div className="fixed inset-x-0 bottom-0 z-30 mx-auto max-w-app border-t border-white/70 glass px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 ">
               <Button block size="lg" icon={<Copy className="h-5 w-5" aria-hidden />} onClick={() => copy(frontDeskScript(best, bestHotel, 'request', 'polite'), `Copied request for Room ${best.room.number}`)}>
                 Copy request for {best.room.number}
               </Button>
