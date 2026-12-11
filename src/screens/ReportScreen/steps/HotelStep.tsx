@@ -47,13 +47,13 @@ export function HotelStep({ draft, update, next }: StepProps) {
         <>
           {stay && (
             <section>
-              <h3 className="mb-2 text-micro-up text-ink-2">Staying now?</h3>
+              <h2 className="mb-2 text-micro-up text-ink-2">Staying now?</h2>
               <ul>{row(stay.hotelId, 'I’m staying here now · publishes after checkout', true)}</ul>
             </section>
           )}
           {recent.length > 0 && (
             <section>
-              <h3 className="mb-2 text-micro-up text-ink-2">Recent hotels</h3>
+              <h2 className="mb-2 text-micro-up text-ink-2">Recent hotels</h2>
               <ul className="space-y-2">{recent.map((id) => row(id))}</ul>
             </section>
           )}

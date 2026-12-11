@@ -68,7 +68,7 @@ export default function CompareScreen() {
 
   return (
     <>
-      <TopBar title="Compare rooms" />
+      <TopBar heading title="Compare rooms" />
       {ids.length === 0 ? (
         <EmptyState icon={ArrowLeftRight} title="Nothing to compare yet" body="Tap ⇄ on a room page to add it here (up to 3)." action={<Link to="/" className="font-semibold text-brand">Explore rooms</Link>} />
       ) : !rooms.data ? (

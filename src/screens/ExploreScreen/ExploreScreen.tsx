@@ -38,7 +38,7 @@ export default function ExploreScreen() {
       </header>
       <div className="px-4 pt-3">
         <h1 className="text-display">Where are you staying?</h1>
-        <Link to="/search" className="mt-3 flex h-12 items-center gap-3 rounded-btn border border-line bg-surface px-4 text-ink-3 shadow-card">
+        <Link to="/search" aria-label="Search cities, hotels or room numbers" className="mt-3 flex h-12 items-center gap-3 rounded-btn border border-line bg-surface px-4 text-ink-3 shadow-card">
           <Search className="h-5 w-5" aria-hidden />
           <span>City, hotel, or room number</span>
         </Link>

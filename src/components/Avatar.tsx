@@ -1,7 +1,7 @@
 import { hashString } from '@/lib/rng';
 import { cn } from '@/lib/cn';
 
-const COLORS = ['#5B4BFF', '#12A16B', '#E0435A', '#E39B12', '#0EA5E9', '#9333EA', '#14B8A6', '#F97316'];
+const COLORS = ['#4F3FE6', '#0A7A50', '#C42D45', '#8A5A00', '#0369A1', '#7E22CE', '#0F766E', '#C2410C'];
 const RADII = ['9999px', '30%', '45% 55% 50% 50%'];
 
 /** Generated avatar: initials on a deterministic color + shape (never a real face). */

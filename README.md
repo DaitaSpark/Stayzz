@@ -2,7 +2,7 @@
 
 > **"Waze for hotel rooms."** Travelers crowd-source what's Good, Bad, and Ugly about specific hotel room numbers, so the next guest knows exactly which room to ask for — and which to avoid.
 
-This folder is a **spec pack**. It holds no app code yet. Open it in VS Code, and have Claude Code build the app phase by phase from these documents.
+**Status:** all build phases (0–7) are complete. Live demo: https://stayzz-demo.onrender.com. Run it locally with `npm install && npm run dev`. The 2-minute click-through is in [DEMO.md](DEMO.md).
 
 ## Scope of this pack
 

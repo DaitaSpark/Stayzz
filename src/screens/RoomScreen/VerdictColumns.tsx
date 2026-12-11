@@ -12,9 +12,9 @@ export function VerdictColumns({ cols, onTag }: { cols: Record<'good' | 'bad' | 
         const Icon = m.icon;
         return (
           <section key={v} className={cn('rounded-card p-4', m.soft)} aria-labelledby={`col-${v}`}>
-            <h3 id={`col-${v}`} className="mb-2 flex items-center gap-1.5 text-h3">
+            <h2 id={`col-${v}`} className="mb-2 flex items-center gap-1.5 text-h3">
               <Icon className="h-5 w-5" aria-hidden /> The {m.label}
-            </h3>
+            </h2>
             {cols[v].length === 0 ? (
               <p className="text-[14px] text-ink-2">Nothing reported.</p>
             ) : (

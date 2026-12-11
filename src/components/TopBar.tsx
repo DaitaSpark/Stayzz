@@ -13,10 +13,13 @@ export interface TopBarProps {
   /** Transparent over a hero until the user scrolls. */
   transparent?: boolean;
   left?: ReactNode;
+  /** Render the title as the page's h1 (only for screens without their own h1). */
+  heading?: boolean;
 }
 
 /** Sticky top bar: back button, title, right-side actions. Turns solid on scroll. */
-export function TopBar({ title, onBack, actions, transparent, left }: TopBarProps) {
+export function TopBar({ title, onBack, actions, transparent, left, heading }: TopBarProps) {
+  const Title = heading ? 'h1' : 'p';
   const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -48,14 +51,15 @@ export function TopBar({ title, onBack, actions, transparent, left }: TopBarProp
             onClick={handleBack}
           />
         ))}
-      <h1
+      <Title
         className={cn(
           'min-w-0 flex-1 truncate px-1 font-display text-h3 transition-opacity',
           !solid && 'opacity-0',
         )}
+        aria-hidden={!heading || !title ? true : undefined}
       >
         {title}
-      </h1>
+      </Title>
       {actions && (
         <div className="flex items-center gap-1">{typeof actions === 'function' ? actions(solid) : actions}</div>
       )}

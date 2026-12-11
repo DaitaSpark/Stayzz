@@ -19,7 +19,6 @@ const Me = lazy(() => import('@/screens/MeScreen/MeScreen'));
 const MyReports = lazy(() => import('@/screens/MyReportsScreen/MyReportsScreen'));
 const Badges = lazy(() => import('@/screens/BadgesScreen/BadgesScreen'));
 const Settings = lazy(() => import('@/screens/SettingsScreen/SettingsScreen'));
-const Debug = lazy(() => import('@/screens/DebugScreen/DebugScreen'));
 const NotFound = lazy(() => import('@/screens/NotFoundScreen/NotFoundScreen'));
 
 /** All routes from docs/03-information-architecture.md. */
@@ -44,7 +43,6 @@ export const router = createBrowserRouter([
       { path: '/me/reports', element: <MyReports /> },
       { path: '/me/badges', element: <Badges /> },
       { path: '/settings', element: <Settings /> },
-      { path: '/debug', element: <Debug /> },
       { path: '*', element: <NotFound /> },
     ],
   },

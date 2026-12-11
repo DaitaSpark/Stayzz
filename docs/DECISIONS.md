@@ -157,3 +157,10 @@ A 36-room floor is 18 columns, about 1,100px wide, so on a phone only a third wa
 - **Hotel activity** shows relative *posting* time only ("Posted 3 days ago"). Scheduled reports stay hidden until checkout, so the feed never implies who is in a room now.
 - **Motion:** the step-change slide (24px + fade, 200ms) was added to the report flow. The other moments in docs/08 (verdict select, sheet spring, score ring, confetti/count-up, toast) were already in place. All honor Reduce Motion.
 - **PWA:** `manifest.webmanifest` plus 192/512/maskable PNG icons and an apple-touch-icon, standalone display. There is no service worker, since an offline cache isn't needed for a demo and would make Render deploys stale. Add to Home Screen still works on iOS and Android.
+
+## D31 — Phase 7 QA fixes
+- **Headings:** `TopBar` titles are no longer `h1`s by default (hero screens already have one). The new `heading` prop makes the bar the page's `h1` on Compare and Room reports. Card titles and verdict columns moved from h3 to h2 so heading levels never skip.
+- **Contrast:** avatar colors switched to darker shades (all ≥ 4.5:1 with white initials). Tag-chip counts no longer use `opacity-80`.
+- **Landmarks:** the demo banner is now an `<aside aria-label="Demo notice">`. The horizontally scrolling Room facts strip is focusable, so keyboard users can scroll it.
+- The Explore search link has an explicit accessible name.
+- **Removed the temporary `/debug` data screen** (Phase 1 sanity check), so the demo has no developer pages.

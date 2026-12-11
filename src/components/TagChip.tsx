@@ -45,7 +45,7 @@ export function TagChip({ tag, count, sentiment, onClick, selected, likelyFixed,
         <Sent className="h-3.5 w-3.5 shrink-0" aria-hidden strokeWidth={2} />
       )}
       <span className={cn('truncate', likelyFixed && 'line-through')}>{text}</span>
-      {count !== undefined && <span className="tnum font-semibold opacity-80">×{count}</span>}
+      {count !== undefined && <span className="tnum font-semibold">×{count}</span>}
       {likelyFixed && <span className="rounded-full bg-good-soft px-1.5 text-[11px] font-semibold text-good-ink no-underline">Fixed?</span>}
       <span className="sr-only">
         {sent === 'positive' ? '(positive)' : '(negative)'}
