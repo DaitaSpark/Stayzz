@@ -115,4 +115,14 @@ The seeded RNG fixes everything structural (rooms, verdicts, tags, authors, coun
 The Rooms tab lists rooms with ≥1 report (listing 1,000 empty tiles adds noise; the Floor Map shows everything). Searching a number also matches unreported rooms, and a valid-but-empty room shows "Be the first". A number that isn't on the hotel's layout says so and gives the valid ranges.
 
 ## D24 — Hero room score targets
-The hero rooms are handcrafted and covered by `src/data/world.test.ts`. Current values: 2214 = 17 (Ugly, 23 reports), 2231 = 94, 1108 climbs 37 → 83 with "AC broken fixed?" note, 0412 = 8, 1731 = 93, 0907 = 60, 1219 = 17. They are within a few points of the "~" targets in docs/07; the test fails if they drift out of their bands.
+The hero rooms are handcrafted and covered by `src/data/world.test.ts`. Current values: 2214 = 17 (Ugly, 23 reports), 2231 = 94, 1108 climbs 37 → 83 with "AC broken fixed?" note, 0412 = 8, 1731 = 97 (see D25), 0907 = 60, 1219 = 17. They are within a few points of the "~" targets in docs/07; the test fails if they drift out of their bands.
+
+## D25 — Confidence-weighted ranking and hero prominence
+- **Ranking ≠ display.** Lists sort by `rankScore()`, which pulls small samples toward a neutral 60 (k = 6), so a "100" from 2 reports doesn't outrank a "94" from 17. The ring always shows the real score. "Best for you" applies the same weighting to the priority part.
+- **Demo tuning.** In the two hero hotels (Meridian, Lakeview), generated rooms are capped at 6 reports and slightly lower quality, so the handcrafted rooms (2231, 1731) lead "Best rooms" and the Rooms list, and 2214/0412/1219 lead "Rooms to avoid" — exactly the demo story. Other hotels are untouched. Lakeview 1731 now scores 97 (target "~91"), still clearly Good.
+
+## D26 — Phase 2 UI notes
+- The Explore search bar is a link to `/search` (focuses the real input there), not a second input.
+- City "Map" toggle is present; the Leaflet map lands in Phase 6 (shows a friendly placeholder until then).
+- Rooms tab: verdict chips inline; floor range / type / view / photos in a Filters sheet with an active count. 25 rooms per page with "Show more".
+- Hotel tab state lives in `?tab=`; `/hotel/:id/floor/:n` opens the Floor Map tab.

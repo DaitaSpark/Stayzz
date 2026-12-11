@@ -1,7 +1,7 @@
 /** Synchronous read queries over the world (wrapped by repo.ts with latency). */
 import type { Category, CityWithStats, HotelWithStats, RoomSummary, RoomType, Verdict, ViewType } from './types';
 import { author, hotelMemo, hotelSummaries, isPublic, publicReports, state, summary, confirmations } from './world';
-import { hotelScore, roomScore, scoreBand } from './scoring';
+import { hotelScore, rankScore, roomScore, scoreBand } from './scoring';
 import { addDays } from '@/lib/dates';
 
 export type HotelSort = 'best' | 'most_reports' | 'most_improved' | 'az';
@@ -24,7 +24,7 @@ export function hotelStats(hotelId: string): HotelWithStats | undefined {
       counts.bad += x.counts.bad;
       counts.ugly += x.counts.ugly;
     }
-    const best = reported.filter((x) => x.reportCount >= 3).sort((a, b) => (b.score ?? 0) - (a.score ?? 0))[0];
+    const best = reported.filter((x) => x.reportCount >= 3).sort((a, b) => rankScore(b.score, b.reportCount) - rankScore(a.score, a.reportCount))[0];
     const score = hotelScore(reported);
     return {
       ...hotel,
@@ -87,11 +87,11 @@ export interface RoomFilters {
 
 /** "Best for you": 60% overall score + 40% the user's priority categories. */
 export function forYouScore(s: RoomSummary, priorities: Category[]): number {
-  const base = s.score ?? 0;
+  const base = rankScore(s.score, s.reportCount);
   const vals = priorities.map((c) => s.categoryScores[c]).filter((v): v is number => v !== undefined);
   if (vals.length === 0) return base;
   const pri = ((vals.reduce((a, b) => a + b, 0) / vals.length - 1) / 4) * 100;
-  return base * 0.6 + pri * 0.4;
+  return base * 0.6 + rankScore(pri, s.reportCount) * 0.4;
 }
 
 export function listHotelRooms(
@@ -112,8 +112,8 @@ export function listHotelRooms(
   const pri = opts.priorities ?? [];
   const by: Record<RoomSort, (a: RoomSummary, b: RoomSummary) => number> = {
     for_you: (a, b) => forYouScore(b, pri) - forYouScore(a, pri),
-    highest: (a, b) => (b.score ?? -1) - (a.score ?? -1) || b.reportCount - a.reportCount,
-    lowest: (a, b) => (a.score ?? 101) - (b.score ?? 101) || b.reportCount - a.reportCount,
+    highest: (a, b) => rankScore(b.score, b.reportCount) - rankScore(a.score, a.reportCount),
+    lowest: (a, b) => rankScore(a.score, a.reportCount) - rankScore(b.score, b.reportCount),
     most_reports: (a, b) => b.reportCount - a.reportCount,
     recent: (a, b) => (b.lastReportedAt ?? '').localeCompare(a.lastReportedAt ?? ''),
   };
@@ -124,14 +124,14 @@ export function listHotelRooms(
 export function bestRooms(hotelId: string, n = 3): RoomSummary[] {
   return hotelSummaries(hotelId)
     .filter((s) => s.reportCount >= 3 && scoreBand(s.score) === 'good')
-    .sort((a, b) => (b.score ?? 0) - (a.score ?? 0) || b.reportCount - a.reportCount)
+    .sort((a, b) => rankScore(b.score, b.reportCount) - rankScore(a.score, a.reportCount))
     .slice(0, n);
 }
 
 export function worstRooms(hotelId: string, n = 3): RoomSummary[] {
   return hotelSummaries(hotelId)
     .filter((s) => s.reportCount >= 3 && scoreBand(s.score) === 'ugly')
-    .sort((a, b) => b.reportCount * (100 - (b.score ?? 0)) - a.reportCount * (100 - (a.score ?? 0)))
+    .sort((a, b) => rankScore(a.score, a.reportCount) - rankScore(b.score, b.reportCount))
     .slice(0, n);
 }
 

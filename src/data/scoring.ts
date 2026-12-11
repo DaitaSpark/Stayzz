@@ -362,3 +362,12 @@ export function verdictRank(v: Verdict): number {
 function clamp(n: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, n));
 }
+
+/**
+ * Confidence-weighted ranking score (DECISIONS D25): shrinks small samples toward a neutral
+ * prior so a 100 from 2 reports doesn't outrank a 94 from 17. Used for sorting only — never displayed.
+ */
+export function rankScore(score: number | null, reportCount: number, prior = 60, k = 6): number {
+  if (score === null) return -1;
+  return (score * reportCount + prior * k) / (reportCount + k);
+}

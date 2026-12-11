@@ -37,6 +37,7 @@ const NEGATIVE = tags
   .filter((t) => t.sentiment === 'negative' && !['accessibility', 'location'].includes(t.category))
   .filter((t) => !['ice-machine', 'elevator-noise', 'street-noise', 'parking-lot-view', 'wall-view', 'pests'].includes(t.id))
   .map((t) => t.id);
+const HERO_HOTELS = new Set(heroRooms.map((h) => h.hotelId));
 const SIZE: Record<RoomType, [number, number]> = {
   king: [340, 420],
   double_queen: [380, 460],
@@ -137,6 +138,8 @@ function profileFor(rng: Rng, hotel: Hotel, room: Room): Profile {
   if (room.view === 'wall') p.neg.push('wall-view');
   p.pos.push(...rng.sample(POSITIVE.filter((t) => !p.pos.includes(t)), rng.int(1, 3)));
   p.neg.push(...rng.sample(NEGATIVE, rng.int(1, 2)));
+  // Demo tuning (DECISIONS D25): in the two hero hotels, generated rooms never outshine the hero rooms.
+  if (HERO_HOTELS.has(hotel.id)) p.quality = Math.min(p.quality, 0.65);
   return p;
 }
 
@@ -177,7 +180,7 @@ function makeReport(rng: Rng, now: Date, room: Room, authors: Author[], v: Verdi
 
 function generatedReports(rng: Rng, now: Date, hotel: Hotel, room: Room, authors: Author[]): Report[] {
   const prof = profileFor(rng, hotel, room);
-  const n = reportCountFor(rng);
+  const n = HERO_HOTELS.has(hotel.id) ? Math.min(6, reportCountFor(rng)) : reportCountFor(rng);
   const out: Report[] = [];
   for (let i = 0; i < n; i++) {
     const v = pickVerdict(rng, prof.quality);
@@ -204,7 +207,7 @@ function generatedReports(rng: Rng, now: Date, hotel: Hotel, room: Room, authors
 const CAT_OF: Record<string, string> = Object.fromEntries(tags.map((t) => [t.id, t.category]));
 
 function ratingsFor(rng: Rng, v: Verdict, tagIds: string[]): Report['ratings'] {
-  const base = v === 'good' ? [4, 5] : v === 'bad' ? [2, 4] : [1, 3];
+  const base = v === 'good' ? [3, 5] : v === 'bad' ? [2, 4] : [1, 3];
   const cats = rng.sample(['noise', 'cleanliness', 'view', 'bed', 'bathroom', 'climate', 'wifi', 'space'] as const, rng.int(2, 5));
   const out: Report['ratings'] = {};
   for (const c of cats) out[c] = rng.int(base[0], base[1]) as 1 | 2 | 3 | 4 | 5;

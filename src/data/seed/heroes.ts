@@ -109,7 +109,7 @@ tag(r1731, 'spacious', [0, 2, 3, 5, 7, 9, 10]);
 tag(r1731, 'great-shower', [1, 2, 4, 6, 8, 10]);
 tag(r1731, 'thin-walls', [10, 11]);
 tag(r1731, 'water-view', [10]);
-rate(r1731, [0, 2, 4, 6, 8], { view: 5, space: 4, bathroom: 3, noise: 2 });
+rate(r1731, [0, 2, 4, 6, 8], { view: 5, space: 4, bathroom: 4, noise: 4 });
 r1731[0].note = 'Gorgeous lake view from the bed. Big room and a great shower. Request it by number.';
 
 // ── Lakeview 0907 — Bad ~58: great room, Weak water pressure. ──
