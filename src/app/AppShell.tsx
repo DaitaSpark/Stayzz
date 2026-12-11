@@ -7,6 +7,8 @@ import { Skeleton } from '@/components/Skeleton';
 import { useSettingsStore } from '@/store/settingsStore';
 import { cn } from '@/lib/cn';
 import { shouldHideTabBar } from '@/lib/routes';
+import { useActivityStore } from '@/store/activityStore';
+import * as repo from '@/data/repo';
 
 /** Phone-width app column: renders the current screen, tab bar, and toasts. */
 export function AppShell() {
@@ -17,6 +19,13 @@ export function AppShell() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+
+  // Keep the Activity tab's unread dot in sync with the notification list.
+  useEffect(() => {
+    const load = () => void repo.listNotifications().then((n) => useActivityStore.getState().setAll(n.map((x) => x.id)));
+    load();
+    return repo.subscribe(load);
+  }, []);
 
   return (
     <div

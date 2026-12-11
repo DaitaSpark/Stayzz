@@ -140,3 +140,11 @@ A 36-room floor is 18 columns, about 1,100px wide, so on a phone only a third wa
 - Tiles use the AA-safe `good-ink` / `ugly-ink` fills because they carry white text (D9). Each tile pairs color with a verdict icon and has a full accessible name ("Room 2214, Ugly, overall score 17").
 - Corner rooms get a small ◻ marker; the legend line explains it.
 - The default floor is the hotel's best-room floor (22 for the Meridian). Changing floors updates the URL to `/hotel/:id/floor/:n`, so any floor can be deep-linked.
+
+## D29 — Phase 5 report flow & profile
+- **Entry params:** `/report?roomId=` → step 3; `?hotelId=&room=` → step 3; `?hotelId=` → step 2; `?hotelId=&stay=1` (new "Report this stay" link on the Upcoming-stay card) → step 2 with "I'm staying here now" checked. No params resumes the autosaved draft at its first incomplete step.
+- **Drafts:** every change autosaves to `userStore.draft`. ✕ with a hotel chosen opens *Save draft / Discard / Keep editing*. Saved drafts appear under My reports → Drafts (Resume / Delete) and as a "Draft" row on Me.
+- **Agree-only is valid:** step 4 passes with only "Others said" agrees (they become tags on the report plus confirmations).
+- **Room validation** uses the hotel layout (floor range, rooms-per-floor) via `steps/validation.ts`.
+- **Notifications unread dot:** AppShell loads notification ids on start and on every repo change; opening Activity → For you marks all read and labels items that were new on arrival.
+- **Reset demo data** lives in one `ResetDemoSheet` used by Me and Settings; it also resets activity read state and recent searches, and keeps onboarding done (D19).

@@ -32,9 +32,14 @@ export function UpcomingStayCard() {
             Best rooms <ChevronRight className="h-4 w-4" aria-hidden />
           </Link>
         </div>
-        <button type="button" className="w-full border-t border-line py-2 text-[13px] font-semibold text-brand" onClick={() => setOpen(true)}>
-          Change stay
-        </button>
+        <div className="grid grid-cols-2 border-t border-line text-[13px] font-semibold text-brand">
+          <button type="button" className="min-h-[40px] py-2" onClick={() => setOpen(true)}>
+            Change stay
+          </button>
+          <Link to={`/report?hotelId=${hotel.id}&stay=1`} className="flex min-h-[40px] items-center justify-center border-l border-line py-2">
+            Report this stay
+          </Link>
+        </div>
         <StaySheet open={open} onClose={() => setOpen(false)} />
       </div>
     );

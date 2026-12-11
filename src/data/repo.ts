@@ -67,6 +67,7 @@ export const getFloor = (hotelId: string, floor: number): Promise<RoomSummary[]>
 export const getFloorAverages = (hotelId: string) => delay(() => Q.floorAverages(hotelId));
 export const getRoom = (roomId: string): Promise<RoomSummary> => delay(() => W.summary(roomId) ?? fail(`Room ${roomId} not found`));
 /** Sync lookup used for validation while typing (no latency). */
+export const getRoomNow = (roomId: string): RoomSummary | undefined => W.summary(roomId);
 export const findRoomNow = (hotelId: string, number: string): RoomSummary | undefined => Q.roomByNumber(hotelId, number);
 export const getHotelNow = (hotelId: string) => W.state().hotelById.get(hotelId);
 export const listAllHotelsNow = () => W.state().world.hotels;
@@ -214,7 +215,7 @@ function newBadges(user: UserSnap, tipsBonus = 0): string[] {
 export function submitReport(draft: ReportDraft, user: UserSnap): Promise<SubmitResult> {
   return delay(() => {
     if (!draft.hotelId || !draft.roomNumber || !draft.verdict || !draft.stayMonth) throw new Error('Report is incomplete');
-    if (draft.tags.length + draft.customTags.length === 0) throw new Error('Pick at least one tag');
+    if (draft.tags.length + draft.customTags.length + draft.agreedTags.length === 0) throw new Error('Pick at least one tag');
     const room = Q.roomByNumber(draft.hotelId, draft.roomNumber);
     if (!room) throw new Error(`Room ${draft.roomNumber} is not in this hotel`);
     const roomId = room.room.id;
