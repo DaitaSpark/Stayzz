@@ -12,6 +12,7 @@ import * as I from './insights';
 import { ME_ID } from './generator';
 import { earnedBadges, levelFor, reportPoints } from './rewards';
 import { POINTS } from './seed/gamification';
+import { tagById } from './seed/tags';
 import { addDays, monthKey } from '@/lib/dates';
 
 export type { HotelSort, HotelFilters, RoomSort, RoomFilters } from './queries';
@@ -83,6 +84,37 @@ export const getHotelOverview = (hotelId: string) =>
   });
 
 export const similarRooms = (roomId: string) => delay(() => Q.similarRooms(roomId));
+
+/**
+ * Split a room's tags into Good / Bad / Ugly columns: positive tags → Good; negative tags →
+ * Bad or Ugly, whichever verdict mentions them more (ties → Ugly, the safer call).
+ */
+export const getRoomColumns = (roomId: string) =>
+  delay(() => {
+    const sum = W.summary(roomId) ?? fail(`Room ${roomId} not found`);
+    const reports = W.publicReports(roomId);
+    const cols: Record<'good' | 'bad' | 'ugly', typeof sum.topTags> = { good: [], bad: [], ugly: [] };
+    for (const t of sum.topTags) {
+      const c = { good: 0, bad: 0, ugly: 0 };
+      for (const r of reports) if (r.tags.includes(t.tagId)) c[r.verdict]++;
+      // Positive tags always live under Good; negative tags go to Bad or Ugly by where they're reported most.
+      const col = tagSentimentColumn(t.tagId) === 'good' ? 'good' : c.bad > c.ugly ? 'bad' : 'ugly';
+      cols[col].push(t);
+    }
+    return cols;
+  });
+
+function tagSentimentColumn(tagId: string): 'good' | 'ugly' {
+  return tagById[tagId]?.sentiment === 'positive' ? 'good' : 'ugly';
+}
+
+/** All photos posted for a room, newest first. */
+export const getRoomPhotos = (roomId: string) =>
+  delay(() =>
+    W.publicReports(roomId)
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+      .flatMap((r) => r.photos),
+  );
 
 export const listReports = (
   roomId: string,

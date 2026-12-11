@@ -126,3 +126,10 @@ The hero rooms are handcrafted and covered by `src/data/world.test.ts`. Current 
 - City "Map" toggle is present; the Leaflet map lands in Phase 6 (shows a friendly placeholder until then).
 - Rooms tab: verdict chips inline; floor range / type / view / photos in a Filters sheet with an active count. 25 rooms per page with "Show more".
 - Hotel tab state lives in `?tab=`; `/hotel/:id/floor/:n` opens the Floor Map tab.
+
+## D27 — Room page details
+- **Good / Bad / Ugly columns:** positive tags always go under *The Good*; negative tags go under *The Bad* or *The Ugly*, whichever verdict mentions them more (ties → Ugly). This keeps "Comfy bed" in Good even on an Ugly room like 2214.
+- **Request script mode:** Good rooms (and unreported rooms) get "Ask for this room"; Bad/Ugly rooms get "Ask to avoid". The check-in date comes from the user's upcoming stay if it's at the same hotel.
+- **Confirm sheet:** for positive tags the second button reads "Not anymore", for negative tags "Fixed now". "Didn't notice" just closes (nothing stored).
+- **Compare:** rows with a numeric value highlight the single best cell (green tint **and** a "★ best" label — not color alone). The bottom CTA copies a polite request for the confidence-weighted best room.
+- **Report timestamps:** report cards show only "Stayed Mon YYYY" — never when the report was posted — so a fresh post can't hint that someone just left a room.

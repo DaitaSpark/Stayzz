@@ -2,6 +2,7 @@ import { Suspense, useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { TabBar } from '@/components/TabBar';
 import { ToastHost } from '@/components/Toast';
+import { CompareTray } from '@/components/CompareTray';
 import { Skeleton } from '@/components/Skeleton';
 import { useSettingsStore } from '@/store/settingsStore';
 import { cn } from '@/lib/cn';
@@ -35,8 +36,9 @@ export function AppShell() {
           <Outlet />
         </Suspense>
       </main>
+      <CompareTray />
       {!hideTabBar && <TabBar />}
-      <ToastHost raised={!hideTabBar} />
+      <ToastHost raised={!hideTabBar || /^\/(room|compare)/.test(pathname)} />
     </div>
   );
 }
