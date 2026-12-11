@@ -179,3 +179,9 @@ A 36-room floor is 18 columns, about 1,100px wide, so on a phone only a third wa
 - Code names, routes (`/report`, `/me/reports`) and storage keys are unchanged, so saved data and shared links keep working.
 - Feed sentences such as "X reported thin walls in Room 2214" keep "reported", which reads naturally there.
 - Wordmark: the raised italic "zz" is 72% of the "Stay" size and sits higher (it keeps its separate brand color).
+
+## D34 — Header layout: logo on tab screens, centered titles (user decision)
+- Top-level tab screens (Explore, Saved, Activity, Me) show the Stayzz logo on the left of the header. The logo links to Explore. The page title is centered, with actions on the right (Explore shows a compact "340 pts" level pill; the full level name stays in its accessible label).
+- Detail screens keep the back arrow on the left with a centered title. Hero pages still keep the bar transparent until you scroll.
+- The report flow keeps its own step header.
+- Centering: both side slots take the width of the wider side, so the title is truly centered. If that would cut the title short (for example Room's three icons at 360px), the title sits slightly off-center instead of truncating.

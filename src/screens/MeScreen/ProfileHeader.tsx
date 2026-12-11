@@ -18,7 +18,7 @@ export function ProfileHeader() {
     setEditing(false);
   };
   return (
-    <div className="hero-windows rounded-b-[32px] px-4 pb-7 pt-8 text-white shadow-[0_20px_40px_-20px_rgba(30,26,77,0.7)]">
+    <div className="hero-windows rounded-b-[32px] px-4 pb-7 pt-6 text-white shadow-[0_20px_40px_-20px_rgba(30,26,77,0.7)]">
       <div className="flex items-center gap-4">
         <Avatar handle={handle} size={64} />
         <div className="min-w-0 flex-1">

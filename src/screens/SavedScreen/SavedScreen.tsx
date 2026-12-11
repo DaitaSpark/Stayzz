@@ -25,7 +25,7 @@ export default function SavedScreen() {
   }
   return (
     <>
-      <TopBar title="Saved" onBack={false} />
+      <TopBar brand title="Saved" />
       <div className="p-4">
         <h1 className="sr-only">Saved</h1>
         <SegmentedControl label="Saved type" value={seg} onChange={setSeg} options={[{ value: 'rooms', label: `Rooms (${roomIds.length})` }, { value: 'hotels', label: `Hotels (${hotelIds.length})` }]} />

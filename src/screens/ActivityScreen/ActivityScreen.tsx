@@ -28,7 +28,7 @@ export default function ActivityScreen() {
   const [seg, setSeg] = useState<'you' | 'trending'>('you');
   return (
     <>
-      <TopBar title="Activity" onBack={false} />
+      <TopBar brand title="Activity" />
       <div className="p-4">
         <h1 className="sr-only">Activity</h1>
         <SegmentedControl label="Activity view" value={seg} onChange={setSeg} options={[{ value: 'you', label: 'For you' }, { value: 'trending', label: 'Trending' }]} />

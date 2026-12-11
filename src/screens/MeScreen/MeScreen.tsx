@@ -15,6 +15,7 @@ import { useRepo } from '@/lib/useAsync';
 import { useUserStore } from '@/store/userStore';
 import * as repo from '@/data/repo';
 import { ProfileHeader } from './ProfileHeader';
+import { TopBar } from '@/components/TopBar';
 
 /** S10 — Me / Profile. */
 export default function MeScreen() {
@@ -28,6 +29,7 @@ export default function MeScreen() {
   const shownBadges = [...earned.map((id) => badges.find((b) => b.id === id)!).filter(Boolean).reverse(), ...badges.filter((b) => !earned.includes(b.id))].slice(0, 6);
   return (
     <>
+      <TopBar brand title="Me" />
       <ProfileHeader />
       <div className="space-y-7 p-4">
         <div className="-mt-1 grid grid-cols-4 gap-2" aria-label="Your stats">

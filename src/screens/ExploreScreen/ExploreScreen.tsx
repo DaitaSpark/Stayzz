@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Flame, RefreshCw, Search } from 'lucide-react';
-import { Logo } from '@/components/Logo';
+import { TopBar } from '@/components/TopBar';
 import { LevelPill } from '@/components/LevelPill';
 import { Section } from '@/components/Section';
 import { CityCard } from '@/components/CityCard';
@@ -32,10 +32,7 @@ export default function ExploreScreen() {
       <div className="flex justify-center overflow-hidden transition-all" style={{ height: pull.offset }} aria-hidden>
         <RefreshCw className={cn('mt-3 h-5 w-5 text-brand', pull.ready && 'animate-spin')} />
       </div>
-      <header className="flex items-center justify-between px-4 pb-1 pt-4">
-        <Logo />
-        <LevelPill points={points} />
-      </header>
+      <TopBar brand title="Explore" actions={<LevelPill points={points} compact />} />
       <div className="px-4 pt-3">
         <h1 className="text-grad text-display">Where are you staying?</h1>
         <Link to="/search" aria-label="Search cities, hotels or room numbers" className="mt-3 flex h-12 items-center gap-3 rounded-btn border border-line bg-surface px-4 text-ink-3 shadow-card">

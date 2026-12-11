@@ -21,7 +21,7 @@ export default function RoomReportsScreen() {
   const list = useRepo(() => repo.listReports(roomId, { filter, sort }), [roomId, filter, sort]);
   return (
     <>
-      <TopBar heading title={room.data ? `Room ${room.data.room.number} · Ratings` : 'Reports'} />
+      <TopBar heading title={room.data ? `Room ${room.data.room.number} · Ratings` : 'Ratings'} />
       <div className="sticky top-14 z-20 space-y-2 glass border-b border-white/60 px-4 py-3">
         <ChipGroup<Filter>
           label="Filter ratings"

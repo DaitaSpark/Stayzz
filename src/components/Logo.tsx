@@ -1,10 +1,11 @@
 import { cn } from '@/lib/cn';
 
 /** Stayzz wordmark: "Stay" in ink, a raised italic "zz" in brand violet. */
-export function Logo({ className, onDark }: { className?: string; onDark?: boolean }) {
+export function Logo({ className, onDark, size = 24 }: { className?: string; onDark?: boolean; size?: number }) {
   return (
     <span
-      className={cn('inline-flex items-baseline font-display text-[24px] font-bold leading-none', className)}
+      className={cn('inline-flex items-baseline font-display font-bold leading-none', className)}
+      style={{ fontSize: size }}
       aria-label="Stayzz"
       role="img"
     >
