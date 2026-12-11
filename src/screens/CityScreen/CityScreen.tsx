@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { Hotel as HotelIcon, List, Map as MapIcon } from 'lucide-react';
 import { TopBar } from '@/components/TopBar';
@@ -14,7 +14,8 @@ import { useRepo } from '@/lib/useAsync';
 import * as repo from '@/data/repo';
 import { plural, priceTierLabel } from '@/lib/format';
 import NotFoundScreen from '@/screens/NotFoundScreen/NotFoundScreen';
-import { CityMap } from './CityMap';
+
+const CityMap = lazy(() => import('./CityMap'));
 
 const SORTS: Array<{ value: repo.HotelSort; label: string }> = [
   { value: 'best', label: 'Best rated' },
@@ -81,7 +82,9 @@ export default function CityScreen() {
       </div>
 
       {view === 'map' ? (
-        <CityMap cityId={cityId} hotels={hotels.data ?? []} />
+        <Suspense fallback={<div className="h-[60vh] animate-pulse bg-line" role="status" aria-label="Loading map" />}>
+          <CityMap cityId={cityId} hotels={hotels.data ?? []} />
+        </Suspense>
       ) : (
         <div className="space-y-4 p-4" aria-live="polite">
           {hotels.loading || !hotels.data ? (

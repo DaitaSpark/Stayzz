@@ -1,8 +1,9 @@
 import { Suspense, useEffect } from 'react';
-import { Outlet, useLocation } from 'react-router-dom';
+import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { TabBar } from '@/components/TabBar';
 import { ToastHost } from '@/components/Toast';
 import { CompareTray } from '@/components/CompareTray';
+import { DemoBanner } from '@/components/DemoBanner';
 import { Skeleton } from '@/components/Skeleton';
 import { useSettingsStore } from '@/store/settingsStore';
 import { cn } from '@/lib/cn';
@@ -12,8 +13,9 @@ import * as repo from '@/data/repo';
 
 /** Phone-width app column: renders the current screen, tab bar, and toasts. */
 export function AppShell() {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const reduceMotion = useSettingsStore((s) => s.reduceMotion);
+  const onboarded = useSettingsStore((s) => s.onboarded);
   const hideTabBar = shouldHideTabBar(pathname);
 
   useEffect(() => {
@@ -26,6 +28,11 @@ export function AppShell() {
     load();
     return repo.subscribe(load);
   }, []);
+
+  // First launch: show onboarding once, then return to the link the user opened.
+  if (!onboarded && pathname !== '/onboarding') {
+    return <Navigate to="/onboarding" replace state={{ from: pathname + search }} />;
+  }
 
   return (
     <div
@@ -40,6 +47,7 @@ export function AppShell() {
       >
         Skip to content
       </a>
+      {!hideTabBar && <DemoBanner />}
       <main id="main" className={cn(!hideTabBar && 'pb-28')}>
         <Suspense fallback={<RouteFallback />}>
           <Outlet />

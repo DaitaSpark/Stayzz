@@ -148,3 +148,12 @@ A 36-room floor is 18 columns, about 1,100px wide, so on a phone only a third wa
 - **Room validation** uses the hotel layout (floor range, rooms-per-floor) via `steps/validation.ts`.
 - **Notifications unread dot:** AppShell loads notification ids on start and on every repo change; opening Activity → For you marks all read and labels items that were new on arrival.
 - **Reset demo data** lives in one `ResetDemoSheet` used by Me and Settings; it also resets activity read state and recent searches, and keeps onboarding done (D19).
+
+## D30 — Phase 6 polish
+- **Onboarding gate:** AppShell redirects to `/onboarding` until `settings.onboarded` is true, remembering the deep link (e.g. a shared room) and returning there after "Start exploring". `?replay=1` (Me → How Stayzz works, Settings → Replay onboarding) goes back when done. Cards swipe (drag) or use Next/dots; Skip jumps to the priorities picker.
+- **City map:** react-leaflet with OSM tiles (attribution shown). The map chunk is lazy-loaded so Leaflet (≈155 kB) only downloads when the Map toggle is used. Pins show the score number on a band color, with a Good/Bad/Ugly legend (icon + label), so color is never the only cue. Markers are keyboard-focusable and titled. The map wrapper is `isolate` so Leaflet's z-indexes never cover bottom sheets.
+- **Demo banner** shows above tab-bar screens until dismissed (persisted in settings; Reset demo data does not bring it back).
+- **Tips:** sorted by upvotes; one "Helpful" vote per tip, and you can't vote on your own. Posting is +10 pts and unlocks Tipster.
+- **Hotel activity** shows relative *posting* time only ("Posted 3 days ago"). Scheduled reports stay hidden until checkout, so the feed never implies who is in a room now.
+- **Motion:** the step-change slide (24px + fade, 200ms) was added to the report flow. The other moments in docs/08 (verdict select, sheet spring, score ring, confetti/count-up, toast) were already in place. All honor Reduce Motion.
+- **PWA:** `manifest.webmanifest` plus 192/512/maskable PNG icons and an apple-touch-icon, standalone display. There is no service worker, since an offline cache isn't needed for a demo and would make Render deploys stale. Add to Home Screen still works on iOS and Android.

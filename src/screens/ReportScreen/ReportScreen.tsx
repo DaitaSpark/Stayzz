@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, Send, X } from 'lucide-react';
 import { StepProgress } from '@/components/StepProgress';
 import { Button } from '@/components/Button';
@@ -7,6 +8,7 @@ import { useToast } from '@/components/useToast';
 import { emptyDraft, useUserStore } from '@/store/userStore';
 import { useRewards, useUserSnap } from '@/lib/useRewards';
 import { monthKey } from '@/lib/dates';
+import { useReducedMotion } from '@/lib/useReducedMotion';
 import * as repo from '@/data/repo';
 import type { ReportDraft } from '@/data/types';
 import { STEPS } from './steps';
@@ -50,6 +52,8 @@ export default function ReportScreen() {
   const reward = useRewards();
   const toast = useToast();
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const reduce = useReducedMotion();
+  const [dir, setDir] = useState(1);
 
   useEffect(() => {
     setDraft(init.draft);
@@ -62,8 +66,15 @@ export default function ReportScreen() {
   const def = STEPS[step];
   const valid = def.valid(draft);
   const update = (patch: Partial<ReportDraft>) => setDraft({ ...useUserStore.getState().draft ?? draft, ...patch });
-  const next = () => setStep((s) => Math.min(STEPS.length - 1, s + 1));
-  const back = () => (step === 0 ? requestClose() : setStep((s) => s - 1));
+  const next = () => {
+    setDir(1);
+    setStep((s) => Math.min(STEPS.length - 1, s + 1));
+  };
+  const back = () => {
+    if (step === 0) return requestClose();
+    setDir(-1);
+    setStep((s) => s - 1);
+  };
   const dirty = !!draft.hotelId;
   const leave = () => (window.history.length > 1 ? navigate(-1) : navigate('/'));
   function requestClose() {
@@ -105,7 +116,17 @@ export default function ReportScreen() {
         <h1 ref={headingRef} tabIndex={-1} className="mt-4 font-display text-h1 font-bold outline-none">{def.title}</h1>
       </header>
       <div className="flex-1 px-4 pb-32 pt-2">
-        <Step draft={draft} update={update} next={next} />
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={step}
+            initial={reduce ? false : { x: 24 * dir, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            exit={reduce ? { opacity: 1, transition: { duration: 0 } } : { x: -24 * dir, opacity: 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            <Step draft={draft} update={update} next={next} />
+          </motion.div>
+        </AnimatePresence>
       </div>
       <footer className="fixed inset-x-0 bottom-0 z-20 mx-auto max-w-app border-t border-line bg-surface/95 px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 backdrop-blur">
         {def.optional && (

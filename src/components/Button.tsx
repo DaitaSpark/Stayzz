@@ -2,7 +2,7 @@ import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { Loader2 } from 'lucide-react';
 import { cn } from '@/lib/cn';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'good' | 'bad' | 'ugly';
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'good' | 'bad' | 'ugly' | 'light';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -21,6 +21,7 @@ const variants: Record<ButtonVariant, string> = {
   good: 'bg-good-ink text-white hover:brightness-95',
   bad: 'bg-bad text-ink hover:brightness-95',
   ugly: 'bg-ugly-ink text-white hover:brightness-95',
+  light: 'bg-white text-brand-ink hover:bg-white/90',
 };
 
 const sizes: Record<ButtonSize, string> = {

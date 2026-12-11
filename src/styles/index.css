@@ -69,3 +69,14 @@
   animation-duration: 0.01ms !important;
   transition-duration: 0.01ms !important;
 }
+
+/* Leaflet pins: keyboard focus ring + no default divIcon box. */
+.stayzz-pin {
+  background: transparent;
+  border: 0;
+}
+.leaflet-marker-icon:focus-visible {
+  outline: 3px solid #5B4BFF;
+  outline-offset: 3px;
+  border-radius: 9999px;
+}
