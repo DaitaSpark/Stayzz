@@ -98,3 +98,21 @@ React 18, React Router 6, Zustand 4, Framer Motion 11, Tailwind **3** (the spec 
 
 ## D19 — Settings in their own store
 Preferences (units, show photos, reduce motion, onboarded, demo-banner dismissed) live in `settingsStore` (`stayzz:v1:settings`), separate from the user profile, so "Reset demo data" can choose whether to keep them. Reset clears everything except `onboarded`.
+
+## D20 — The displayed verdict follows the score band
+`dominantVerdict()` is implemented and tested exactly as specified (weighted counts, ties go to the worse verdict). But the **verdict badge shown in the UI is the score's band** (75+ Good, 45–74 Bad, <45 Ugly). Otherwise a room could show a GOOD badge next to an amber 68 ring. Color, number and label always agree.
+
+## D21 — World dates are relative to today
+The seeded RNG fixes everything structural (rooms, verdicts, tags, authors, counts). Dates are generated as "N days before today", so the demo always looks fresh ("Last reported 3 weeks ago") whatever day it's opened. Same day → identical world; across days the structure is identical and only absolute dates shift.
+
+## D22 — Data model additions
+- `HotelLayout.housekeepingNear` (the floor plan needs a housekeeping icon position).
+- `Report.publishAfter` (checkout date for scheduled reports) and `Report.customTags` ("+ Something else").
+- `RoomSummary.trendNote`, `confidence`, `hasPhotos`; `TagStat.stillTrue` and `likelyFixed`.
+- Seed "me" reports: the live one is a 1108 report (so "3 guests confirmed your report on Room 1108" makes sense); the scheduled one is Lakeview 1504, publishing 2 days from today.
+
+## D23 — Rooms tab lists reported rooms; search finds any room
+The Rooms tab lists rooms with ≥1 report (listing 1,000 empty tiles adds noise; the Floor Map shows everything). Searching a number also matches unreported rooms, and a valid-but-empty room shows "Be the first". A number that isn't on the hotel's layout says so and gives the valid ranges.
+
+## D24 — Hero room score targets
+The hero rooms are handcrafted and covered by `src/data/world.test.ts`. Current values: 2214 = 17 (Ugly, 23 reports), 2231 = 94, 1108 climbs 37 → 83 with "AC broken fixed?" note, 0412 = 8, 1731 = 93, 0907 = 60, 1219 = 17. They are within a few points of the "~" targets in docs/07; the test fails if they drift out of their bands.
