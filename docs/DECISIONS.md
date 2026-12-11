@@ -1,0 +1,91 @@
+# Decisions Log
+
+Calls made where the spec was ambiguous or contradicted itself. The docs have been updated to match, so this file explains *why*. Newest at the bottom.
+
+---
+
+## D1 — The Lakeview Ashby has 32 rooms per floor (was 28)
+**Problem:** Hero room **1731** is index 31, but the hotel had only 28 rooms per floor.
+**Decision:** `roomsPerFloor: 32` for The Lakeview Ashby. All Chicago hero rooms (1731, 0907, 1219) are now valid.
+
+## D2 — Unreported demo room is **1626**, not 1650
+**Problem:** J9 searches Meridian room **1650** (index 50), but the Meridian has 36 rooms per floor, so step 2 of the report flow would reject it as invalid.
+**Decision:** Use **1626** in every doc. The generator keeps it **guaranteed unreported** (a `reservedEmptyRoomIds` list), so the "Be the first (+50 pts)" path always works.
+
+## D3 — Hotel sides carry a view type and a street side
+**Problem:** `sides` was two free-text labels, but each room needs a `ViewType`, and the rules ("street side", "odd side gets parking view") had no field to read from.
+**Decision:**
+```ts
+sides: {
+  even: { label: string; view: ViewType };   // e.g. { label: 'Mountain side', view: 'mountain' }
+  odd:  { label: string; view: ViewType };   // e.g. { label: 'Strip side',    view: 'strip' }
+  street: 'even' | 'odd';                    // side facing street/parking
+}
+```
+`ViewType` gains `'mountain'`. Lake, ocean and bay sides use `'water'`.
+Generator rules: a room's view = its side's view. On the **street side**, floors ≤ 5 get *Street noise* and the lowest 3 floors get `parking` or `wall` view.
+
+## D4 — Which side faces which way in the hero hotels
+**Problem:** The hero rooms contradicted the parity rule: 2231 (odd) had a Strip view while Strip was even; 1731 (odd) had a water view while Lake was even; 0412 (even) had a parking view while parking was odd-only.
+**Decision:** Flip the sides so the rules produce the hero rooms naturally, with no special cases:
+- **The Meridian Tower:** odd = Strip side (`strip`), even = Mountain side (`mountain`), street = even. → 2231 Strip view ✓, 0412 on floor 4 on the street side → street noise + parking view ✓, 2214 = Mountain view.
+- **The Lakeview Ashby:** odd = Lake side (`water`), even = City side (`city`), street = even. → 1731 water view ✓.
+
+Copy updated: the tips example now says "odd-numbered room above floor 20 — Strip view", and the 2214 facts row says "Mountain view".
+
+## D5 — Corner rooms are a config flag, not geometry
+**Problem:** The example `cornerRooms: [1,2,35,36]` excluded 2231, yet 2231 is "a corner room" and floor insights say "rooms ending in 31–34 are corners".
+**Decision:** The Meridian uses `cornerRooms: [1, 2, 31, 32, 33, 34]` (the tower has a jog near the far end). The floor plan is **stylized**: corner rooms get a small corner marker on their tile and are not placed geometrically. Other hotels use their row ends.
+
+## D6 — When a submitted report goes live
+**Problem:** Safety copy says "goes live after your checkout", but Phase 5 requires the room page to show the new report and score immediately.
+**Decision:**
+- If the stay is **in the past** (the normal case) → `status: 'live'` right away; it counts toward the score.
+- If the user chose **"I'm staying here now"** or is reporting on their active `upcomingStay` → `status: 'scheduled'`. It shows in *My reports* with a "Scheduled after checkout" pill, does **not** affect scores or appear publicly, and flips to `live` once `checkOut` has passed (checked on app load).
+- Stay month is still the only date shown publicly.
+
+## D7 — Map lens when a priority has no lens
+**Problem:** Priorities can be Bathroom, Wi-Fi or Space, but the map can only color by Overall, Noise, View, Cleanliness, Climate or Bed.
+**Decision:** The default lens = the user's **first priority that has a lens**; otherwise **Overall**. The list of lenses stays the same.
+
+## D8 — Onboarding chip labels map to categories
+Quiet → `noise`, Clean → `cleanliness`, Wi-Fi → `wifi`; the others map by name. The friendly labels appear only in onboarding; everywhere else uses the category names.
+
+## D9 — Accessible verdict colors (WCAG AA)
+**Problem:** White text on `good` (3.31:1) and `ugly` (4.10:1), verdict colors on their soft backgrounds (2.1–3.5:1) and `ink-3` text (3.46:1) all fail the 4.5:1 AA minimum for normal text.
+**Decision:** Add darker text shades and adjust `ink-3`:
+
+| Token | Hex | Contrast |
+|---|---|---|
+| `good-ink` | `#0A7A50` | 5.37 on white · 4.78 on `good-soft` |
+| `ugly-ink` | `#C42D45` | 5.51 on white · 4.64 on `ugly-soft` |
+| `bad-ink` | `#8A5A00` | 5.93 on white · 5.34 on `bad-soft` |
+| `ink-3` | `#6E6A8A` (was `#8A87A3`) | 5.13 on white · 4.73 on `canvas` |
+
+Usage: `good` / `bad` / `ugly` stay as **fills** for big surfaces, map tiles, icons, rings and bars. **Small text** and **filled pills/buttons with white text** use the `-ink` shades. Text on `-soft` backgrounds uses the `-ink` shade. Text on `bad` stays `ink` (7.79:1).
+
+## D10 — Who owns which saved data
+**Problem:** CLAUDE.md says user actions are saved through `repo.ts`, but also says to use Zustand persistence for the user, saved rooms and drafts.
+**Decision:**
+- **`repo.ts`** owns *world* data: reports, confirmations, tips, helpful votes (`stayzz:v1:world:*`). This is what a real API will replace.
+- **Zustand `userStore`** owns the *profile*: points, badges, priorities, saved/compare/recent IDs, upcoming stay, report drafts, settings (`stayzz:v1:user`).
+- `repo.submitReport` / `confirmTag` take the current user snapshot and **return** `pointsEarned`, `newBadges` and `levelUp`; the store applies them. Points have exactly one source of truth.
+- `resetDemo()` clears both namespaces and reseeds.
+
+## D11 — Vitest is allowed
+Phase 1 asks for scoring unit tests, and Vitest is the natural fit with Vite. It's a dev dependency only and is not part of the app bundle.
+
+## D12 — Scoring is computed lazily
+About 18 hotels × ~25 floors × ~30 rooms ≈ 13k rooms and ~15–20k reports. The world (rooms, reports) is generated once at startup. **Room summaries are computed per hotel on first access and cached**, then invalidated for a room when the user adds a report or confirmation. City and hotel stats are cached the same way.
+
+## D13 — Points breakdown is always computed
+"85 pts" in the docs is illustrative. The review step and Success screen always show the real total from the formula. Agreeing with an "Others said…" tag in step 4 counts as a *Still true* confirmation (+5 each, **max 5 per report**) and appears as its own line in the breakdown.
+
+## D14 — External dependencies need a network connection
+Google Fonts and the OpenStreetMap tiles (Phase 6) load from the internet. The font stacks fall back to system fonts, and the map shows a friendly message if tiles fail to load. Everything else works offline.
+
+## D15 — Low-confidence label
+Rooms with fewer than 3 reports show a small "Low confidence" caption under the score in the room hero and preview sheet. Medium and high confidence show nothing extra.
+
+## D16 — Deploy after Phase 0
+Render needs `package.json`, a working build and `render.yaml`, which Phase 0 creates. So the Render Blueprint is connected after the first Phase 0 push, not before.

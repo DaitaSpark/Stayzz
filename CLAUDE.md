@@ -19,6 +19,7 @@ Before writing any code, read every file in `/docs` in numeric order. They are t
 - **React Router v6** for routing
 - **Zustand** for app state (user, saved rooms, drafts), persisted to localStorage
 - **lucide-react** for icons
+- **Vitest** (dev only) for scoring unit tests
 - **Framer Motion** for the few motion moments called out in the design system
 - **Leaflet + react-leaflet** for the optional map view (Phase 6 only)
 - No component library (no MUI/Chakra). Build the small set of components in `docs/06-components.md`.

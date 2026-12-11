@@ -11,7 +11,7 @@ export type Category =
   | 'noise' | 'cleanliness' | 'view' | 'bed'
   | 'bathroom' | 'climate' | 'wifi' | 'space';
 export type RoomType = 'king' | 'double_queen' | 'suite' | 'accessible_king' | 'studio';
-export type ViewType = 'city' | 'water' | 'strip' | 'pool' | 'courtyard' | 'wall' | 'parking';
+export type ViewType = 'city' | 'water' | 'strip' | 'mountain' | 'pool' | 'courtyard' | 'wall' | 'parking';
 export type TripType = 'business' | 'leisure' | 'family' | 'couple' | 'solo';
 export type PriceTier = 1 | 2 | 3 | 4;
 
@@ -26,11 +26,15 @@ export interface City {
 export interface HotelLayout {
   floors: { min: number; max: number };   // e.g. 3..30
   roomsPerFloor: number;                   // e.g. 36 → room numbers 01..36
-  sides: { even: string; odd: string };    // 'Strip side' / 'Mountain side'
+  sides: {                                 // see DECISIONS D3
+    even: { label: string; view: ViewType }; // e.g. { label: 'Mountain side', view: 'mountain' }
+    odd:  { label: string; view: ViewType }; // e.g. { label: 'Strip side', view: 'strip' }
+    street: 'even' | 'odd';                  // side facing street/parking
+  };
   elevatorNear: number[];                  // room indexes near elevators, e.g. [17,18,19,20]
   iceMachineNear: number[];                // e.g. [14,15]
   stairsNear: number[];                    // e.g. [1,36]
-  cornerRooms: number[];                   // e.g. [1,2,35,36]
+  cornerRooms: number[];                   // config flag, not geometry (D5), e.g. [1,2,31,32,33,34]
   numberFormat: 'floor+2';                 // floor 22, index 14 → '2214'
 }
 
@@ -188,25 +192,26 @@ Give each a plausible neighborhood, price tier, layout (floors 3–30, 20–40 r
 ### Generator (`src/data/generator.ts`)
 Deterministic with a seeded RNG (e.g. mulberry32, seed `20261210`).
 1. Create **all rooms** for every hotel from its layout (a 30-floor × 36-room tower = 1,000+ rooms — fine).
-2. Assign room type/view by rules: corners → suite or king, even index → `sides.even` view, odd → `sides.odd`; lowest 3 floors on the odd side → `parking`/`wall` view.
+2. Assign room type/view by rules: corners → suite or king, even index → `sides.even.view`, odd → `sides.odd.view`; lowest 3 floors on the `sides.street` side → `parking`/`wall` view.
 3. Create **reports for ~35% of rooms**, 1–25 reports each (skewed: most 1–4, a few 15+), stay months spread over the last 30 months.
 4. **Make patterns real**, so the floor map tells a story:
    - Rooms in `iceMachineNear` → 70% chance Ugly/Bad with tag *Ice machine*.
    - Rooms in `elevatorNear` → *Elevator noise* frequent.
    - `cornerRooms` above mid-height → mostly Good with *Corner room*, *Great view*.
-   - Floors ≤ 5 on the street side → *Street noise*.
+   - Floors ≤ 5 on the `sides.street` side → *Street noise*.
+   - Rooms in `reservedEmptyRoomIds` (e.g. Meridian **1626**) never get reports, so the "Be the first" demo always works (D2).
    - Pick 2–3 rooms per hotel with a **recovery arc**: Ugly reports for *AC broken* 12+ months ago, then "Fixed now" confirmations and Good reports recently (shows up in "Recently changed").
 5. Create ~120 fictional users (handles like `CornerHunter`, `QuietPlz`, `RoadWarrior88`), points distributed.
 6. Create 4–8 tips per hotel derived from the patterns ("Avoid rooms ending in 14 and 15 — ice machine.").
 
 ### Hero rooms (handcrafted; must exist exactly as written for the demo)
-**The Meridian Tower, Las Vegas** (floors 3–30, 36 rooms/floor, Strip side = even)
+**The Meridian Tower, Las Vegas** (floors 3–30, 36 rooms/floor; odd = Strip side `strip`, even = Mountain side `mountain`, street = even; cornerRooms [1,2,31,32,33,34]; iceMachineNear [14,15]; elevatorNear [17,18,19,20]; stairsNear [1,36] — see D4/D5)
 - **2214** — Ugly, score ~18, 23 reports. Top tags: *Ice machine* ×14, *Thin walls* ×6, *Comfy bed* ×5. Note: "The ice machine is literally outside the door. It clunks every 20 minutes all night."
 - **2231** — Good, score ~94, 17 reports. *Corner room* ×12, *Great view* ×15, *Dead quiet* ×9. Note: "Floor-to-ceiling Strip view. Ask for this one."
 - **1108** — Recovery arc: AC broken (2025) → Fixed now ×3 → Good recently. Trend sparkline climbs from 30 to 82.
 - **0412** — Ugly: *Street noise*, *Parking lot view*, *Musty smell*.
 
-**The Lakeview Ashby, Chicago** (floors 2–24, 28 rooms/floor, Lake side = even)
+**The Lakeview Ashby, Chicago** (floors 2–24, 32 rooms/floor; odd = Lake side `water`, even = City side `city`, street = even — see D1/D4)
 - **1731** — Good 91: *Water view*, *Spacious*, *Great shower*.
 - **0907** — Bad 58: great room, *Weak water pressure*.
 - **1219** — Ugly 22: *Connecting door noise*, *Smoke smell*.
@@ -239,4 +244,4 @@ markHelpful(reportId): Promise<void>
 addTip(hotelId, text): Promise<Tip>
 resetDemo(): Promise<void>
 ```
-User-created data (reports, confirmations, tips, helpful votes) is stored in localStorage under `stayzz:v1:*` and **merged over** the generated seed on load. `resetDemo()` clears those keys.
+User-created world data (reports, confirmations, tips, helpful votes) is stored in localStorage under `stayzz:v1:world:*` and **merged over** the generated seed on load. The user profile (points, badges, priorities, saved/compare/recent, drafts, settings) lives in the Zustand `userStore` under `stayzz:v1:user`. `submitReport`/`confirmTag` take the user snapshot and *return* points/badges/level-up for the store to apply (single source of truth — D10). `resetDemo()` clears both namespaces. Room summaries are computed per hotel on first access and cached (D12).

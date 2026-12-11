@@ -52,5 +52,5 @@ A phone-style app shell:
 ## Settings: "What I care about"
 User picks up to 3 priorities (Noise, View, Cleanliness, Bed, Bathroom, Climate, Wi‑Fi, Space). These:
 - Re-order category bars on Room pages,
-- Pre-select the floor-map lens,
+- Pre-select the floor-map lens (first priority that has a lens, else Overall — D7),
 - Adjust the "Best for you" sort on hotel Rooms tab.

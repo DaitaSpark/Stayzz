@@ -11,7 +11,7 @@ All screens show skeleton loaders while `repo.ts` fakes latency.
 1. **"Not all rooms are equal."** Illustration: a hotel facade with one window glowing green, one red. Sub: "Same hotel. Same price. Very different night."
 2. **"The Good, the Bad & the Ugly."** Three big verdict chips. Sub: "Real guests rate real room numbers."
 3. **"Ask for the right room."** Phone showing a copy-able front-desk script. Sub: "Know which room to request before you check in."
-**Final CTA:** "Pick my priorities" → chip selector (choose up to 3 of: Quiet, View, Clean, Bed, Bathroom, Climate, Wi‑Fi, Space) → "Start exploring".
+**Final CTA:** "Pick my priorities" → chip selector (choose up to 3 of: Quiet, View, Clean, Bed, Bathroom, Climate, Wi‑Fi, Space — mapped to categories per DECISIONS D8) → "Start exploring".
 Sets `onboarded=true` in store.
 
 ---
@@ -69,7 +69,7 @@ Sets `onboarded=true` in store.
 - Sort: Best for you (uses priorities) · Highest score · Lowest score · Most reports · Recently reported.
 - Filter chips: Verdict (Good/Bad/Ugly), Floor range, Room type (King, Double Queen, Suite, Accessible), View (City, Water, Pool, Courtyard, Wall), Has photos.
 - List of `RoomCard`s (full).
-- If search finds no match → `EmptyState` "No reports for Room 1650 yet — be the first" → `/report?hotelId=…&room=1650`.
+- If search finds no match → `EmptyState` "No reports for Room 1626 yet — be the first" → `/report?hotelId=…&room=1626`.
 
 ### Tab: Floor Map ⭐ (signature feature)
 - **Floor picker:** horizontal scroller of floor numbers (with a tiny colored dot = that floor's average).
@@ -80,7 +80,7 @@ Sets `onboarded=true` in store.
 - Compass label "Strip side ↔ Back side" (per hotel `sides` config) so views make sense.
 
 ### Tab: Tips
-- Crowd tips ranked by upvotes: "Ask for an even-numbered room above floor 20 — Strip view." Each tip: text, author handle/level, 👍 count, "Helpful" button.
+- Crowd tips ranked by upvotes: "Ask for an odd-numbered room above floor 20 — Strip view." Each tip: text, author handle/level, 👍 count, "Helpful" button.
 - "Add a tip" button (simple textarea sheet).
 
 ### Tab: Activity
@@ -92,8 +92,8 @@ Sets `onboarded=true` in store.
 **Purpose:** Answer "Should I ask for this room?" in 3 seconds.
 **Header:** back, "Room 2214", actions (♥ save, ⇄ compare, share).
 **Layout:**
-1. **Verdict hero:** big Stayzz Score (0–100), dominant verdict badge (e.g. 🤢 UGLY), one-line summary auto-generated from the top tags: "Loud ice machine outside, otherwise clean." + freshness: "Last reported 3 weeks ago · 23 reports".
-2. **Room facts row:** Floor 22 · King · Strip view · 420 sq ft · Near: Elevator (3 doors), Ice machine (adjacent). Icons per fact.
+1. **Verdict hero:** big Stayzz Score (0–100), dominant verdict badge (e.g. 🤢 UGLY), one-line summary auto-generated from the top tags: "Loud ice machine outside, otherwise clean." + freshness: "Last reported 3 weeks ago · 23 reports". Rooms with < 3 reports show a "Low confidence" caption under the score (D15).
+2. **Room facts row:** Floor 22 · King · Mountain view · 420 sq ft · Near: Elevator (3 doors), Ice machine (adjacent). Icons per fact.
 3. **The Good / The Bad / The Ugly** — three columns (stack on narrow screens). Each lists its top tags as `TagChip`s with counts, e.g. "Comfy bed ×12". Every chip opens `ConfirmSheet`: "Still true?" [Still true] [Fixed now] [Not sure].
 4. **Category bars:** Noise, Cleanliness, View, Bed, Bathroom, Climate, Wi‑Fi, Space — horizontal bars 1–5, ordered by the user's priorities (priority categories get a ★).
 5. **Trend sparkline:** score over the last 12 months; annotations like "AC replaced? Score +18 since Aug".
@@ -106,7 +106,7 @@ Sets `onboarded=true` in store.
 9. **Reports list** (latest 3 `ReportCard`s) + "See all {n} reports".
 10. **Sticky bottom bar:** "Stayed here?" **[Report this room]** button.
 
-**Empty state (room with no reports):** neutral grey score "—", copy: "No one has reported Room 1650 yet. You could be the first (+50 pts first-report bonus)."
+**Empty state (room with no reports):** neutral grey score "—", copy: "No one has reported Room 1626 yet. You could be the first (+50 pts first-report bonus)."
 
 ---
 

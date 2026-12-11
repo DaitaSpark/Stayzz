@@ -68,8 +68,9 @@ Selecting one animates (scale + color fill) and auto-advances after 300ms.
 
 ### Step 7 — Review & submit
 - Summary card: hotel, room, stay month, verdict badge, tags, ratings, note excerpt, photo thumbs.
-- Points preview: "You'll earn **85 pts**" with breakdown.
+- Points preview: "You'll earn **85 pts**" with breakdown (the number is illustrative; always show the computed total. "Others said" agrees are +5 each, max 5 per report — D13).
 - Publishing note: "Goes live after your checkout. We never show who's in a room right now."
+  - Past stay → published as `live` immediately. "I'm staying here now" / active upcoming stay → `scheduled`, hidden from public and scores until `checkOut` passes (D6).
 - **Submit** button (full-width, verdict color).
 
 ### Success (`/report/success`)

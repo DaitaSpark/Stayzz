@@ -43,7 +43,8 @@ stayzz/
     ├── 09-build-plan.md          ← phased, copy-paste prompts for Claude Code
     ├── 10-acceptance-criteria.md ← demo checklist + QA per screen
     ├── 11-future-roadmap.md      ← admin, backend, and ideas parked for later
-    └── 12-deployment-render.md   ← GitHub → Render static site, shareable demo link
+    ├── 12-deployment-render.md   ← GitHub → Render static site, shareable demo link
+    └── DECISIONS.md              ← resolved ambiguities & spec fixes (read last)
 ```
 
 ## The 30-second demo story (what your friend should see)

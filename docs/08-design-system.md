@@ -12,7 +12,7 @@ Text wordmark **Stayzz**: "Stay" in ink, "zz" in the brand violet, slightly rais
 |---|---|---|
 | `ink` | `#14122B` | Primary text, dark surfaces |
 | `ink-2` | `#4A4766` | Secondary text |
-| `ink-3` | `#8A87A3` | Tertiary text, placeholders |
+| `ink-3` | `#6E6A8A` | Tertiary text, placeholders (was `#8A87A3`, failed AA — D9) |
 | `canvas` | `#F6F5FB` | App background |
 | `surface` | `#FFFFFF` | Cards, sheets |
 | `line` | `#E6E4F0` | Borders, dividers |
@@ -27,8 +27,15 @@ Text wordmark **Stayzz**: "Stay" in ink, "zz" in the brand violet, slightly rais
 | `ugly` | `#E0435A` | Ugly verdict, negative tags |
 | `ugly-soft` | `#FDE6EA` | Ugly backgrounds |
 | `neutral` | `#B9B6CC` | No data (dashed borders) |
+| `good-ink` | `#0A7A50` | Good text; white-text Good pills/buttons |
+| `bad-ink` | `#8A5A00` | Bad text on white / `bad-soft` |
+| `ugly-ink` | `#C42D45` | Ugly text; white-text Ugly pills/buttons |
 
-Text on `bad` uses `ink` (not white) for contrast. Text on `good`/`ugly`/`brand` uses white. Check all pairs meet WCAG AA.
+**Contrast rules (all verified ≥ 4.5:1, see DECISIONS D9):**
+- `good` / `bad` / `ugly` are **fills** for large surfaces, map tiles, icons, rings and bars, never behind small white text.
+- Small text, and filled pills/buttons with white text, use `good-ink` / `ugly-ink`. Text on `bad` fill uses `ink`.
+- Text on a `-soft` background uses the matching `-ink` shade.
+- White on `brand` is fine (5.39:1).
 
 ### Verdict system (always icon + label + color)
 | Verdict | Emoji | Lucide icon | Label | Fill | Soft |

@@ -22,7 +22,7 @@ Tick every box before showing the app.
 - [ ] **J6** Tap *Ice machine ×14* on 2214 → Still true → count becomes 15 and toast "+5 pts". Doing it again is blocked ("You already confirmed this").
 - [ ] **J7** Add 2231 and 2214 to compare → tray shows "Compare 2 rooms" → compare table highlights 2231 as better on Noise.
 - [ ] **J8** Me shows level, progress bar, badges, my reports with status pills.
-- [ ] **J9** Search room "1650" in Meridian → "Be the first" → report flow opens with hotel + room prefilled → first-report bonus shown.
+- [ ] **J9** Search room "1626" in Meridian → "Be the first" → report flow opens with hotel + room prefilled → first-report bonus shown.
 
 ## Room 1108 (recovery story)
 - [ ] Sparkline climbs over the last year with an annotation.

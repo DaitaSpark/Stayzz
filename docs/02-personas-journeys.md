@@ -51,4 +51,4 @@
 `Me tab → level, points, badges, my reports (edit/delete draft), saved rooms`
 
 ### J9 — Room not listed
-`Hotel → Rooms → search "1650" → no match → "Be the first to report Room 1650" → Report flow prefilled`
+`Hotel → Rooms → search "1626" → no match → "Be the first to report Room 1626" → Report flow prefilled`
