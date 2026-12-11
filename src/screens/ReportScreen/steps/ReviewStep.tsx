@@ -20,7 +20,7 @@ export function ReviewStep({ draft }: StepProps) {
   const ratings = Object.entries(draft.ratings) as Array<[Category, number]>;
   return (
     <div className="space-y-4">
-      <section className="card space-y-3 p-4" aria-label="Report summary">
+      <section className="card space-y-3 p-4" aria-label="Rating summary">
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="text-[13px] text-ink-2">{hotel?.name}</p>

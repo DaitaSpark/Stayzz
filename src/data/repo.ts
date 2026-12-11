@@ -146,7 +146,7 @@ export const trending = (shuffle = 0) => delay(() => I.trending(shuffle));
 export const hotelActivity = (hotelId: string) => delay(() => I.hotelActivity(hotelId));
 export const movers = () => delay(() => I.movers());
 
-/** My reports (seed + mine), newest first, with live/scheduled status resolved. */
+/** My ratings (seed + mine), newest first, with live/scheduled status resolved. */
 export const listMyReports = (): Promise<ReportWithAuthor[]> =>
   delay(() =>
     W.myReports()
@@ -182,14 +182,14 @@ export const listNotifications = (): Promise<Notification[]> =>
       id: `n-own-${r.id}`,
       kind: 'confirmations',
       text: W.isPublic(r)
-        ? `Your report on Room ${W.state().roomById.get(r.roomId)?.number} is live. Thanks for helping the next guest!`
-        : `Your report on Room ${W.state().roomById.get(r.roomId)?.number} goes live after checkout.`,
+        ? `Your rating on Room ${W.state().roomById.get(r.roomId)?.number} is live. Thanks for helping the next guest!`
+        : `Your rating on Room ${W.state().roomById.get(r.roomId)?.number} goes live after checkout.`,
       createdAt: r.createdAt,
       link: `/room/${r.roomId}`,
     }));
     return [
       ...derived,
-      { id: 'n1', kind: 'confirmations', text: '3 guests confirmed your report on Room 1108 (+15 pts)', createdAt: ago(1), link: '/room/las-vegas-the-meridian-tower-1108' },
+      { id: 'n1', kind: 'confirmations', text: '3 guests confirmed your rating on Room 1108 (+15 pts)', createdAt: ago(1), link: '/room/las-vegas-the-meridian-tower-1108' },
       { id: 'n2', kind: 'saved_changed', text: `A room you saved changed: 2231 is now ${s2231?.score ?? 94}`, createdAt: ago(2), link: '/room/las-vegas-the-meridian-tower-2231' },
       { id: 'n3', kind: 'badge', text: 'New badge: Night Owl', createdAt: ago(6), link: '/me/badges' },
       { id: 'n4', kind: 'helpful', text: 'Your Room 1108 report was marked helpful (+2 pts)', createdAt: ago(9), link: '/room/las-vegas-the-meridian-tower-1108' },
@@ -214,7 +214,7 @@ function newBadges(user: UserSnap, tipsBonus = 0): string[] {
 /** Validate + publish a report. Returns points, new badges and level-up for the store to apply (D10). */
 export function submitReport(draft: ReportDraft, user: UserSnap): Promise<SubmitResult> {
   return delay(() => {
-    if (!draft.hotelId || !draft.roomNumber || !draft.verdict || !draft.stayMonth) throw new Error('Report is incomplete');
+    if (!draft.hotelId || !draft.roomNumber || !draft.verdict || !draft.stayMonth) throw new Error('Rating is incomplete');
     if (draft.tags.length + draft.customTags.length + draft.agreedTags.length === 0) throw new Error('Pick at least one tag');
     const room = Q.roomByNumber(draft.hotelId, draft.roomNumber);
     if (!room) throw new Error(`Room ${draft.roomNumber} is not in this hotel`);

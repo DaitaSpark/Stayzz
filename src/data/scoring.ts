@@ -224,7 +224,7 @@ const lower = (s: string) => (/^[A-Z]{2}/.test(s) ? s : s.charAt(0).toLowerCase(
  * Bad/Ugly: "{Neg} is the catch, but {pos}."  Good: "{Pos}, {pos2} and {pos3}."
  */
 export function summaryLine(verdict: Verdict | null, stats: TagStat[]): string {
-  if (!verdict || stats.length === 0) return 'No reports yet.';
+  if (!verdict || stats.length === 0) return 'No ratings yet.';
   const negs = stats.filter((s) => tagById[s.tagId]?.sentiment === 'negative' && !s.likelyFixed);
   const poss = stats.filter((s) => tagById[s.tagId]?.sentiment === 'positive');
   const label = (id: string) => tagById[id]?.label ?? id;

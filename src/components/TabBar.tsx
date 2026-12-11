@@ -11,7 +11,7 @@ interface TabDef {
   dot?: boolean;
 }
 
-/** Bottom navigation with a raised center Report FAB. */
+/** Bottom navigation with a raised center Rate FAB. */
 export function TabBar() {
   const navigate = useNavigate();
   const unread = useUnreadCount();
@@ -54,14 +54,14 @@ export function TabBar() {
           <button
             type="button"
             onClick={() => navigate('/report')}
-            aria-label="Report a room"
+            aria-label="Rate a room"
             className="relative -mt-8 flex h-[62px] w-[62px] items-center justify-center rounded-full bg-[radial-gradient(circle_at_32%_26%,#A79DFF_0%,#6A5BFF_38%,#3A2DD6_100%)] text-white shadow-glow ring-4 ring-white/90 transition hover:brightness-110 active:translate-y-0.5 active:scale-95"
           >
             <span className="pointer-events-none absolute inset-x-3 top-1.5 h-4 rounded-full bg-white/35 blur-[2px]" aria-hidden />
             <Plus className="relative h-7 w-7 drop-shadow-[0_2px_2px_rgba(0,0,0,0.25)]" strokeWidth={2.75} aria-hidden />
           </button>
           <span className="pb-1.5 pt-0.5 text-[11px] font-semibold text-brand-ink" aria-hidden>
-            Report
+            Rate
           </span>
         </div>
         {right.map(renderTab)}

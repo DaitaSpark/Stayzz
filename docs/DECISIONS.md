@@ -173,3 +173,9 @@ A 36-room floor is 18 columns, about 1,100px wide, so on a phone only a third wa
 - **3D moments:** floor-map tiles are extruded blocks with a glossy top and a dark lip, and they sink when pressed. Hero and gradient art get a perspective grid "floor" and a light sweep. The room hero has a band-colored glow and a pedestal shadow under the score ring. The score arc glows in its band color over a domed dial. Badges are domed medallions, and the level bar glows.
 - **Motion:** interactive cards lift on hover (pointer devices only) and press in on tap. All transitions are covered by the existing reduce-motion rules.
 - Re-verified after the change: axe shows 0 violations on 19 screens, the 23 scripted journey checks pass, there is no horizontal overflow at 360/390/430/1280, and the keyboard focus-ring check passes.
+
+## D33 — "Report" renamed to "Rate" in the UI; smaller logo "zz" (user decision)
+- Every user-facing "Report" action is now "Rate": the tab button, "Rate this room", "Rate this stay", "Rate another room" and "Submit rating". Submissions are called **ratings** ("My ratings", "23 ratings", "Last rated"). The reason: "Report" usually means flagging abuse, and it clashed with the Flag button on review cards.
+- Code names, routes (`/report`, `/me/reports`) and storage keys are unchanged, so saved data and shared links keep working.
+- Feed sentences such as "X reported thin walls in Room 2214" keep "reported", which reads naturally there.
+- Wordmark: the raised italic "zz" is 72% of the "Stay" size and sits higher (it keeps its separate brand color).

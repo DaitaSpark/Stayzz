@@ -24,7 +24,7 @@ export function HotelHero({ hotel: h }: { hotel: HotelWithStats }) {
           <p className="text-micro-up text-ink-2">Hotel Stayzz score</p>
           <VerdictBar counts={h.counts} className="mt-1.5" />
           <p className="mt-1.5 text-[12px] text-ink-2">
-            Based on {plural(h.reportCount, 'report')} from {plural(h.reportedRoomCount, 'room')}
+            Based on {plural(h.reportCount, 'rating')} from {plural(h.reportedRoomCount, 'room')}
           </p>
         </div>
       </div>

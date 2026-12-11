@@ -48,7 +48,7 @@ function ForYou() {
     if (list.data) markAllRead();
   }, [list.data, markAllRead]);
   if (!list.data) return <div className="space-y-2">{[0, 1, 2].map((i) => <Skeleton key={i} className="h-20 rounded-card" />)}</div>;
-  if (list.data.length === 0) return <EmptyState icon={Bell} title="Nothing yet" body="Report a room and you’ll hear when guests confirm it." />;
+  if (list.data.length === 0) return <EmptyState icon={Bell} title="Nothing yet" body="Rate a room and you’ll hear when guests confirm it." />;
   return (
     <>
       <p className="mb-2 flex items-center gap-1.5 text-[13px] text-ink-2"><CheckCheck className="h-4 w-4" aria-hidden />All caught up</p>
@@ -116,7 +116,7 @@ function TrendingList() {
           {m.data.hotels.map(({ hotel, recent }) => (
             <li key={hotel.id}>
               <HotelCard hotel={hotel} />
-              <p className="mt-1 px-1 text-[13px] text-ink-2">{recent} new reports in the last 30 days</p>
+              <p className="mt-1 px-1 text-[13px] text-ink-2">{recent} new ratings in the last 30 days</p>
             </li>
           ))}
         </ul>

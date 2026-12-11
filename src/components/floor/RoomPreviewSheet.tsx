@@ -25,7 +25,7 @@ export function RoomPreviewSheet({ room: s, lens, onClose }: { room: RoomSummary
                 Floor {s.room.floor} · {roomTypeLabel[s.room.type]} · {viewLabel[s.room.view]}
               </p>
               <p className="text-[13px] text-ink-2">
-                {s.reportCount ? plural(s.reportCount, 'report') : 'No reports yet'}
+                {s.reportCount ? plural(s.reportCount, 'rating') : 'No ratings yet'}
                 {s.confidence === 'low' && s.reportCount > 0 && ' · Low confidence'}
               </p>
             </div>
@@ -44,7 +44,7 @@ export function RoomPreviewSheet({ room: s, lens, onClose }: { room: RoomSummary
               </div>
             </>
           ) : (
-            <p className="text-ink-2">No one has reported this room yet. Be the first for +50 pts.</p>
+            <p className="text-ink-2">No one has rated this room yet. Be the first for +50 pts.</p>
           )}
           <div className="flex gap-2">
             {s.reportCount > 0 ? (
@@ -56,7 +56,7 @@ export function RoomPreviewSheet({ room: s, lens, onClose }: { room: RoomSummary
               to={`/report?roomId=${s.room.id}`}
               className={s.reportCount > 0 ? 'inline-flex h-12 items-center gap-2 rounded-btn border border-line px-4 font-semibold text-ink' : 'inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-btn bg-brand bg-brand-grad shadow-raised transition active:translate-y-px active:shadow-pressed font-semibold text-white'}
             >
-              <PenLine className="h-4 w-4" aria-hidden /> Report
+              <PenLine className="h-4 w-4" aria-hidden /> Rate
             </Link>
           </div>
         </div>

@@ -12,7 +12,7 @@ import { timeAgo } from '@/lib/dates';
 import { useUserStore, type SavedDraft } from '@/store/userStore';
 import * as repo from '@/data/repo';
 
-/** My reports: drafts (resume/delete), then live + scheduled reports. */
+/** My ratings: drafts (resume/delete), then live + scheduled reports. */
 export default function MyReportsScreen() {
   const navigate = useNavigate();
   const reports = useRepo(() => repo.listMyReports(), []);
@@ -31,9 +31,9 @@ export default function MyReportsScreen() {
   };
   return (
     <>
-      <TopBar title="My reports" />
+      <TopBar title="My ratings" />
       <div className="space-y-6 p-4">
-        <h1 className="sr-only">My reports</h1>
+        <h1 className="sr-only">My ratings</h1>
         {drafts.length > 0 && (
           <Section title="Drafts">
             <ul className="space-y-2">
@@ -62,7 +62,7 @@ export default function MyReportsScreen() {
           {!reports.data ? (
             <div className="space-y-2">{[0, 1].map((i) => <Skeleton key={i} className="h-20 rounded-card" />)}</div>
           ) : reports.data.length === 0 ? (
-            <EmptyState icon={ClipboardList} title="No reports yet" body="Your first report earns +20 pts and a badge." />
+            <EmptyState icon={ClipboardList} title="No ratings yet" body="Your first rating earns +20 pts and a badge." />
           ) : (
             <ul className="space-y-2">{reports.data.map((r) => <li key={r.id}><MyReportRow report={r} /></li>)}</ul>
           )}

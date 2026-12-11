@@ -49,7 +49,7 @@ export function RoomStep({ draft, update }: StepProps) {
             <p className="flex items-center gap-1.5 text-[14px] font-semibold text-ugly-ink"><TriangleAlert className="h-4 w-4" aria-hidden />{v.message}</p>
           )}
           {existing && existing.reportCount > 0 && (
-            <p className="flex flex-wrap items-center gap-2 text-[14px]"><CheckCircle2 className="h-4 w-4 text-good-ink" aria-hidden />Room {existing.room.number} · {plural(existing.reportCount, 'report')} <VerdictBadge verdict={existing.verdict} size="sm" /></p>
+            <p className="flex flex-wrap items-center gap-2 text-[14px]"><CheckCircle2 className="h-4 w-4 text-good-ink" aria-hidden />Room {existing.room.number} · {plural(existing.reportCount, 'rating')} <VerdictBadge verdict={existing.verdict} size="sm" /></p>
           )}
           {existing && existing.reportCount === 0 && (
             <p className="flex items-center gap-1.5 text-[14px] font-semibold text-brand-ink"><Sparkles className="h-4 w-4" aria-hidden />New room! You’ll be the first (+50 pts).</p>
@@ -68,7 +68,7 @@ export function RoomStep({ draft, update }: StepProps) {
         <input type="checkbox" className="mt-1 h-5 w-5 accent-brand" checked={draft.stayingNow} onChange={(e) => update({ stayingNow: e.target.checked })} />
         <span>
           <span className="block font-semibold">I’m staying here right now</span>
-          <span className="block text-[13px] text-ink-2">Your report waits and goes live after checkout. We never show who’s in a room.</span>
+          <span className="block text-[13px] text-ink-2">Your rating waits and goes live after checkout. We never show who’s in a room.</span>
         </span>
       </label>
       {draft.hotelId && <RoomPickerSheet open={picking} onClose={() => setPicking(false)} hotelId={draft.hotelId} onPick={(n) => { update({ roomNumber: n }); setPicking(false); }} />}

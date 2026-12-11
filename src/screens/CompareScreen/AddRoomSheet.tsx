@@ -20,12 +20,12 @@ export function AddRoomSheet({ open, onClose, hotelId, exclude, onPick }: { open
               <ScoreRing score={r.score} size="sm" />
               <span className="flex-1">
                 <span className="block font-semibold">Room {r.room.number}</span>
-                <span className="text-[12px] text-ink-2">Floor {r.room.floor} · {r.reportCount} reports</span>
+                <span className="text-[12px] text-ink-2">Floor {r.room.floor} · {r.reportCount} ratings</span>
               </span>
             </button>
           </li>
         ))}
-        {rooms.data && list.length === 0 && <li className="py-4 text-ink-2">No matching reported rooms.</li>}
+        {rooms.data && list.length === 0 && <li className="py-4 text-ink-2">No matching rated rooms.</li>}
       </ul>
     </BottomSheet>
   );

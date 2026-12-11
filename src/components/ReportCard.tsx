@@ -63,7 +63,7 @@ export function ReportCard({ report: r, variant = 'full', showRoom, onPhoto }: {
   }
 
   return (
-    <article className="card p-4" aria-label={`Report by ${handle}, ${r.verdict}`}>
+    <article className="card p-4" aria-label={`Rating by ${handle}, ${r.verdict}`}>
       {header}
       <div className="mt-3 flex flex-wrap gap-1.5">
         {r.tags.map((t) => <TagChip key={t} tag={t} size="sm" />)}

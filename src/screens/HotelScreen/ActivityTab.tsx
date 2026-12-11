@@ -12,7 +12,7 @@ import * as repo from '@/data/repo';
 export function ActivityTab({ hotel }: { hotel: HotelWithStats; initialFloor?: number }) {
   const feed = useRepo(() => repo.hotelActivity(hotel.id), [hotel.id]);
   if (!feed.data) return <div className="space-y-2">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-16 rounded-card" />)}</div>;
-  if (feed.data.length === 0) return <EmptyState icon={Inbox} title="No activity yet" body="Be the first to report a room here." />;
+  if (feed.data.length === 0) return <EmptyState icon={Inbox} title="No activity yet" body="Be the first to rate a room here." />;
   return (
     <ol className="relative space-y-2" aria-label={`Recent activity at ${hotel.name}`}>
       {feed.data.map((f) => {

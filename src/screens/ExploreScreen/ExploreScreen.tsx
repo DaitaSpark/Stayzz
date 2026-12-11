@@ -65,7 +65,7 @@ export default function ExploreScreen() {
         </div>
       </Section>
 
-      <Section title="Fresh reports" id="h-fresh">
+      <Section title="Fresh ratings" id="h-fresh">
         <div className="space-y-3 px-4">
           {!trend.data
             ? Array.from({ length: 3 }, (_, i) => <Skeleton key={i} className="h-28 w-full rounded-card" />)

@@ -32,8 +32,8 @@ export const VERDICT: Record<Verdict | 'none', VerdictMeta> = {
     text: 'text-ugly-ink', fill: 'bg-ugly', hex: '#E0435A', meaning: 'Avoid. I’d ask to switch.',
   },
   none: {
-    label: 'No reports', emoji: '—', icon: CircleDashed, solid: 'bg-canvas text-ink-2 border border-dashed border-neutral',
-    soft: 'bg-canvas text-ink-2', text: 'text-ink-2', fill: 'bg-neutral', hex: '#B9B6CC', meaning: 'No one has reported this room yet.',
+    label: 'No ratings', emoji: '—', icon: CircleDashed, solid: 'bg-canvas text-ink-2 border border-dashed border-neutral',
+    soft: 'bg-canvas text-ink-2', text: 'text-ink-2', fill: 'bg-neutral', hex: '#B9B6CC', meaning: 'No one has rated this room yet.',
   },
 };
 

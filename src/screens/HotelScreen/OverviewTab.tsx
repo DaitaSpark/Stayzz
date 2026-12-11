@@ -30,7 +30,7 @@ export function OverviewTab({ hotel, onSeeAll }: { hotel: HotelWithStats; onSeeA
     <div className="pb-6">
       <Section title="Best rooms" id="h-best" action={seeAll}>
         <div className="space-y-3 px-4">
-          {best.length ? best.map((r) => <RoomCard key={r.room.id} room={r} accent="good" />) : <p className="text-ink-2">Not enough reports yet.</p>}
+          {best.length ? best.map((r) => <RoomCard key={r.room.id} room={r} accent="good" />) : <p className="text-ink-2">Not enough ratings yet.</p>}
         </div>
       </Section>
       <Section title="Rooms to avoid" id="h-avoid">

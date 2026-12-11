@@ -57,8 +57,8 @@ export default function CompareScreen() {
     ...allCategories.map((c: Category): Row => ({ label: categoryLabels[c], render: (s) => (s.categoryScores[c] !== undefined ? `${s.categoryScores[c]!.toFixed(1)} / 5` : '—'), value: (s) => s.categoryScores[c] ?? null })),
     { label: 'Top Good', render: (s) => { const t = topTag(s, 'positive'); return t ? <span className="text-good-ink">{tagById[t.tagId].label}</span> : '—'; } },
     { label: 'Top Ugly', render: (s) => { const t = topTag(s, 'negative'); return t ? <span className="text-ugly-ink">{tagById[t.tagId].label}</span> : '—'; } },
-    { label: 'Reports', render: (s) => s.reportCount, value: (s) => s.reportCount },
-    { label: 'Last reported', render: (s) => (s.lastReportedAt ? timeAgo(s.lastReportedAt) : '—') },
+    { label: 'Ratings', render: (s) => s.reportCount, value: (s) => s.reportCount },
+    { label: 'Last rated', render: (s) => (s.lastReportedAt ? timeAgo(s.lastReportedAt) : '—') },
   ], []);
 
   const list = rooms.data ?? [];

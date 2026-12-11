@@ -11,7 +11,7 @@ export function CityCard({ city }: { city: CityWithStats }) {
         <span className="font-display text-h3 text-white drop-shadow">{city.name}</span>
       </GradientArt>
       <div className="px-3 py-2 text-[12px] leading-4 text-ink-2">
-        {plural(city.hotelCount, 'hotel')} · {plural(city.reportCount, 'room report')}
+        {plural(city.hotelCount, 'hotel')} · {plural(city.reportCount, 'room rating')}
       </div>
     </Link>
   );

@@ -21,8 +21,8 @@ const SORTS: Array<{ value: repo.RoomSort; label: string }> = [
   { value: 'for_you', label: 'Best for you' },
   { value: 'highest', label: 'Highest score' },
   { value: 'lowest', label: 'Lowest score' },
-  { value: 'most_reports', label: 'Most reports' },
-  { value: 'recent', label: 'Recently reported' },
+  { value: 'most_reports', label: 'Most ratings' },
+  { value: 'recent', label: 'Recently rated' },
 ];
 const PAGE = 25;
 
@@ -83,11 +83,11 @@ export function RoomsTab({ hotel }: { hotel: HotelWithStats }) {
         ) : isNumber && exact && exact.reportCount === 0 ? (
           <EmptyState
             icon={DoorOpen}
-            title={`No reports for Room ${exact.room.number} yet — be the first`}
-            body="First report for a room earns a +50 pts bonus."
+            title={`No ratings for Room ${exact.room.number} yet — be the first`}
+            body="First rating for a room earns a +50 pts bonus."
             action={
               <Link to={`/report?hotelId=${hotel.id}&room=${exact.room.number}`} className="inline-flex h-11 items-center rounded-btn bg-brand bg-brand-grad shadow-raised transition active:translate-y-px active:shadow-pressed px-4 font-semibold text-white">
-                Report Room {exact.room.number}
+                Rate Room {exact.room.number}
               </Link>
             }
           />
@@ -95,7 +95,7 @@ export function RoomsTab({ hotel }: { hotel: HotelWithStats }) {
           <EmptyState icon={DoorOpen} title="No rooms match" body="Try removing a filter." />
         ) : (
           <>
-            <p className="text-[13px] text-ink-2">{plural(rooms.data.length, 'reported room')}</p>
+            <p className="text-[13px] text-ink-2">{plural(rooms.data.length, 'rated room')}</p>
             {rooms.data.slice(0, limit).map((r) => <RoomCard key={r.room.id} room={r} />)}
             {rooms.data.length > limit && (
               <Button variant="secondary" block onClick={() => setLimit(limit + PAGE)}>

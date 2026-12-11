@@ -37,7 +37,7 @@ export function UpcomingStayCard() {
             Change stay
           </button>
           <Link to={`/report?hotelId=${hotel.id}&stay=1`} className="flex min-h-[40px] items-center justify-center border-l border-line py-2">
-            Report this stay
+            Rate this stay
           </Link>
         </div>
         <StaySheet open={open} onClose={() => setOpen(false)} />

@@ -104,7 +104,7 @@ export default function SearchScreen() {
             {seg === 'hotels' &&
               (counts.hotels ? res.data.hotels.map((h) => (
                 <div key={h.id}>
-                  <p className="mb-1 flex items-center gap-1 text-[12px] font-semibold text-ink-2"><Building2 className="h-3.5 w-3.5" aria-hidden />{h.cityName} · score {h.score ?? '—'} · {plural(h.reportCount, 'report')}</p>
+                  <p className="mb-1 flex items-center gap-1 text-[12px] font-semibold text-ink-2"><Building2 className="h-3.5 w-3.5" aria-hidden />{h.cityName} · score {h.score ?? '—'} · {plural(h.reportCount, 'rating')}</p>
                   <HotelCard hotel={h} />
                 </div>
               )) : <p className="text-ink-2">No hotels match.</p>)}

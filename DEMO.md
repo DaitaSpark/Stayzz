@@ -17,12 +17,12 @@ Everything is mock data: hotels and guests are fictional and the world is the sa
 - Scroll to **Floor insights** ("Rooms ending in 14 are next to the ice machine") and **Recently changed** (1108: AC fixed).
 
 ### 0:35 — See it on the floor (Floor Map)
-- Tap the **Floor Map** tab. Floor 22 opens: **2214 is red**, **2231 is green**, and dashed tiles have no reports yet.
+- Tap the **Floor Map** tab. Floor 22 opens: **2214 is red**, **2231 is green**, and dashed tiles have no ratings yet.
 - Switch the lens from **Noise** to **View**. The tiles recolor.
 - Tap **2231**, then **Open room**.
 
 ### 0:50 — The room page (2231)
-- Score ring, Good / Bad / Ugly columns, and "Stayed Mon YYYY" on every report. No exact dates, and never who is in a room now.
+- Score ring, Good / Bad / Ugly columns, and "Stayed Mon YYYY" on every rating. No exact dates, and never who is in a room now.
 - Tap **Copy request**. You get a polite front-desk message ready to paste into a booking note.
 - Tap ♥ to save it, and the ⇄ icon to add it to Compare.
 
@@ -31,15 +31,15 @@ Everything is mock data: hotels and guests are fictional and the world is the sa
 - The count jumps to 15, with a **+5 pts** toast. Try it again: "You already confirmed this."
 - Add 2214 to compare. Tap the **Compare 2 rooms** tray. 2231 wins on Noise.
 
-### 1:25 — Report a room in under 30 seconds
-- Tap the big **+** (Report). Pick the hotel, then **Pick from floor map**, and tap any room.
+### 1:25 — Rate a room in under 30 seconds
+- Tap the big **+** (Rate). Pick the hotel, then **Pick from floor map**, and tap any room.
 - Choose 😎 **Good**, which moves to the next step on its own. Tap a tag like *Comfy bed*, then **Next → Skip → Skip → Submit**.
 - Confetti, **+points**, and the level bar fills.
 
 ### 1:45 — It's a game (Me / Activity)
-- **Me**: level (Room Scout → Floor Captain), badges, and my reports with **Live / Scheduled after checkout** pills.
-  - The scheduled one shows the safety rule: reports filed while staying go live only after checkout.
-- **Activity**: "3 guests confirmed your report on Room 1108", plus the Trending movers.
+- **Me**: level (Room Scout → Floor Captain), badges, and my ratings with **Live / Scheduled after checkout** pills.
+  - The scheduled one shows the safety rule: ratings filed while staying go live only after checkout.
+- **Activity**: "3 guests confirmed your rating on Room 1108", plus the Trending movers.
 
 ### 2:00 — Close
 - "Every hotel, every room number, crowd-sourced. Know before you check in."

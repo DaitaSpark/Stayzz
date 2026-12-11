@@ -106,7 +106,7 @@ export default function ReportScreen() {
     <div className="flex min-h-dvh flex-col">
       <header className="glass sticky top-0 z-20 px-4 pb-3 pt-3 shadow-[0_1px_0_rgba(91,75,255,0.08)]">
         <div className="mb-3 flex items-center gap-2">
-          <button type="button" onClick={requestClose} aria-label="Close report" className="grid h-11 w-11 place-items-center rounded-full hover:bg-surface">
+          <button type="button" onClick={requestClose} aria-label="Close rating" className="grid h-11 w-11 place-items-center rounded-full hover:bg-surface">
             <X className="h-6 w-6" aria-hidden />
           </button>
           <p className="flex-1 text-center text-[13px] font-semibold text-ink-2">Step {step + 1} of {STEPS.length}</p>
@@ -139,7 +139,7 @@ export default function ReportScreen() {
           {step < STEPS.length - 1 ? (
             <Button size="lg" block disabled={!valid} onClick={next}>Next</Button>
           ) : (
-            <Button size="lg" block variant={verdictVariant} loading={busy} onClick={submit} icon={<Send className="h-5 w-5" aria-hidden />}>Submit report</Button>
+            <Button size="lg" block variant={verdictVariant} loading={busy} onClick={submit} icon={<Send className="h-5 w-5" aria-hidden />}>Submit rating</Button>
           )}
         </div>
       </footer>
@@ -147,7 +147,7 @@ export default function ReportScreen() {
         open={closing}
         onClose={() => setClosing(false)}
         onDiscard={() => { setDraft(null); leave(); }}
-        onSave={() => { useUserStore.getState().saveDraft(); toast.show('Draft saved to My reports'); leave(); }}
+        onSave={() => { useUserStore.getState().saveDraft(); toast.show('Draft saved to My ratings'); leave(); }}
       />
     </div>
   );

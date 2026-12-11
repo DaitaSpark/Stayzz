@@ -14,11 +14,11 @@ export function reportPoints(
   draft: Pick<ReportDraft, 'note' | 'photos' | 'agreedTags'>,
   opts: { isFirstReport: boolean },
 ): { total: number; lines: PointsLine[] } {
-  const lines: PointsLine[] = [{ label: 'Room report', points: POINTS.report }];
+  const lines: PointsLine[] = [{ label: 'Room rating', points: POINTS.report }];
   if (draft.note.trim().length >= 40) lines.push({ label: 'Helpful note (40+ chars)', points: POINTS.note });
   const photos = Math.min(draft.photos.length, POINTS.maxPhotos);
   if (photos > 0) lines.push({ label: `${photos} photo${photos > 1 ? 's' : ''}`, points: photos * POINTS.photo });
-  if (opts.isFirstReport) lines.push({ label: 'First report for this room', points: POINTS.firstReport });
+  if (opts.isFirstReport) lines.push({ label: 'First rating for this room', points: POINTS.firstReport });
   const agrees = Math.min(draft.agreedTags.length, POINTS.maxAgreesPerReport);
   if (agrees > 0) lines.push({ label: `${agrees} confirmation${agrees > 1 ? 's' : ''}`, points: agrees * POINTS.confirm });
   return { total: lines.reduce((a, l) => a + l.points, 0), lines };

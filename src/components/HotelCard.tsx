@@ -23,7 +23,7 @@ export function HotelCard({ hotel, variant = 'list' }: { hotel: HotelWithStats; 
             </p>
             <VerdictBar counts={hotel.counts} compact className="mt-3" />
             <p className="mt-2 text-[12px] text-ink-2">
-              {plural(hotel.reportCount, 'report')}
+              {plural(hotel.reportCount, 'rating')}
               {hotel.bestRoom && (
                 <>
                   {' · '}

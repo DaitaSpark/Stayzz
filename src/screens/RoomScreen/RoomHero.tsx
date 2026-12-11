@@ -25,12 +25,12 @@ export function RoomHero({ s, hotelName }: { s: RoomSummary; hotelName: string }
       </div>
       {s.confidence === 'low' && !empty && (
         <p className="mt-1 inline-flex items-center gap-1 text-[12px] font-semibold text-ink-2">
-          <Info className="h-3.5 w-3.5" aria-hidden /> Low confidence — only {plural(s.reportCount, 'report')}
+          <Info className="h-3.5 w-3.5" aria-hidden /> Low confidence — only {plural(s.reportCount, 'rating')}
         </p>
       )}
       <VerdictBadge verdict={s.verdict} size="lg" emoji className="mt-3" />
       <p className="mt-3 max-w-[320px] text-[17px] font-medium leading-6">
-        {empty ? `No one has reported Room ${s.room.number} yet. You could be the first (+50 pts first-report bonus).` : s.summaryLine}
+        {empty ? `No one has rated Room ${s.room.number} yet. You could be the first (+50 pts first-rating bonus).` : s.summaryLine}
       </p>
       {!empty && (
         <p className="mt-2 text-[13px]">
@@ -44,7 +44,7 @@ export function RoomHero({ s, hotelName }: { s: RoomSummary; hotelName: string }
 function FreshnessLine({ s }: { s: RoomSummary }) {
   return (
     <>
-      <FreshnessLabel date={s.lastReportedAt} /> <span className="text-ink-2">· {plural(s.reportCount, 'report')}</span>
+      <FreshnessLabel date={s.lastReportedAt} /> <span className="text-ink-2">· {plural(s.reportCount, 'rating')}</span>
     </>
   );
 }

@@ -21,10 +21,10 @@ export default function RoomReportsScreen() {
   const list = useRepo(() => repo.listReports(roomId, { filter, sort }), [roomId, filter, sort]);
   return (
     <>
-      <TopBar heading title={room.data ? `Room ${room.data.room.number} · Reports` : 'Reports'} />
+      <TopBar heading title={room.data ? `Room ${room.data.room.number} · Ratings` : 'Reports'} />
       <div className="sticky top-14 z-20 space-y-2 glass border-b border-white/60 px-4 py-3">
         <ChipGroup<Filter>
-          label="Filter reports"
+          label="Filter ratings"
           single
           value={[filter]}
           onChange={(v) => setFilter(v[0] ?? 'all')}
@@ -42,7 +42,7 @@ export default function RoomReportsScreen() {
         {!list.data ? (
           Array.from({ length: 3 }, (_, i) => <Skeleton key={i} className="h-44 rounded-card" />)
         ) : list.data.length === 0 ? (
-          <EmptyState icon={MessageSquareOff} title="No reports match" body="Try another filter." />
+          <EmptyState icon={MessageSquareOff} title="No ratings match" body="Try another filter." />
         ) : (
           list.data.map((r) => <ReportCard key={r.id} report={r} />)
         )}

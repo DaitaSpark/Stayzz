@@ -34,7 +34,7 @@ export function ProfileHeader() {
               <button type="button" onClick={() => { setVal(handle); setEditing(true); }} aria-label="Edit display name" className="grid h-11 w-11 place-items-center rounded-full hover:bg-white/10"><Pencil className="h-4 w-4" aria-hidden /></button>
             </div>
           )}
-          <p className="text-[13px] text-white/80">Fictional demo profile · reports show stay month only</p>
+          <p className="text-[13px] text-white/80">Fictional demo profile · ratings show stay month only</p>
         </div>
       </div>
       <div className="mt-5"><LevelProgress points={points} onDark /></div>

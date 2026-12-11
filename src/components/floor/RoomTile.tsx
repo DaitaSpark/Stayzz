@@ -23,7 +23,7 @@ export const RoomTile = forwardRef<HTMLButtonElement, RoomTileProps>(function Ro
   const band = scoreBand(lensScore);
   const m = VERDICT[band];
   const Icon = m.icon;
-  const name = `Room ${s.room.number}, ${band === 'none' ? (s.reportCount ? `no ${lensLabel.toLowerCase()} data` : 'no reports') : `${m.label}, ${lensLabel.toLowerCase()} score ${lensScore}`}${s.room.isCorner ? ', corner room' : ''}`;
+  const name = `Room ${s.room.number}, ${band === 'none' ? (s.reportCount ? `no ${lensLabel.toLowerCase()} data` : 'no ratings') : `${m.label}, ${lensLabel.toLowerCase()} score ${lensScore}`}${s.room.isCorner ? ', corner room' : ''}`;
   return (
     <button
       ref={ref}

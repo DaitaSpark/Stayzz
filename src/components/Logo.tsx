@@ -12,7 +12,7 @@ export function Logo({ className, onDark }: { className?: string; onDark?: boole
         Stay
       </span>
       <span
-        className={cn('relative -top-1.5 ml-px italic', onDark ? 'text-[#B3AAFF]' : 'text-brand')}
+        className={cn('relative -top-[0.5em] ml-[0.04em] text-[0.72em] italic tracking-[-0.02em]', onDark ? 'text-[#B3AAFF]' : 'text-brand')}
         aria-hidden
       >
         zz

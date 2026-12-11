@@ -9,13 +9,13 @@ export const levels: Level[] = [
 ];
 
 export const badges: Badge[] = [
-  { id: 'first-checkin', name: 'First Check-in', description: 'Submitted your first room report.', icon: 'KeyRound' },
-  { id: 'night-owl', name: 'Night Owl', description: 'Reported a noise issue.', icon: 'Moon' },
-  { id: 'eagle-eye', name: 'Eagle Eye', description: 'Added 5 photos across your reports.', icon: 'Camera' },
+  { id: 'first-checkin', name: 'First Check-in', description: 'Submitted your first room rating.', icon: 'KeyRound' },
+  { id: 'night-owl', name: 'Night Owl', description: 'Called out a noise issue.', icon: 'Moon' },
+  { id: 'eagle-eye', name: 'Eagle Eye', description: 'Added 5 photos across your ratings.', icon: 'Camera' },
   { id: 'myth-buster', name: 'Myth Buster', description: 'Marked 10 issues as "Fixed now".', icon: 'Wrench' },
-  { id: 'globetrotter', name: 'Globetrotter', description: 'Reported rooms in 3 different cities.', icon: 'Globe' },
-  { id: 'corner-hunter', name: 'Corner Hunter', description: 'Reported 3 corner rooms.', icon: 'Square' },
-  { id: 'streak-3', name: 'Streak ×3', description: 'Reported stays 3 months in a row.', icon: 'Flame' },
+  { id: 'globetrotter', name: 'Globetrotter', description: 'Rated rooms in 3 different cities.', icon: 'Globe' },
+  { id: 'corner-hunter', name: 'Corner Hunter', description: 'Rated 3 corner rooms.', icon: 'Square' },
+  { id: 'streak-3', name: 'Streak ×3', description: 'Rated stays 3 months in a row.', icon: 'Flame' },
   { id: 'truth-teller', name: 'Truth Teller', description: 'Made 25 confirmations.', icon: 'BadgeCheck' },
   { id: 'tipster', name: 'Tipster', description: 'Posted your first hotel tip.', icon: 'Lightbulb' },
 ];

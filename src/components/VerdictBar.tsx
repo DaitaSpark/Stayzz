@@ -16,7 +16,7 @@ export function VerdictBar({
   const parts = (['good', 'bad', 'ugly'] as const).map((v) => ({ v, n: counts[v], p: pct(counts[v], total) }));
   const label = total
     ? parts.map((x) => `${x.p}% ${VERDICT[x.v].label}`).join(', ')
-    : 'No reports yet';
+    : 'No ratings yet';
   return (
     <div className={cn('w-full', className)} role="img" aria-label={label}>
       <div className={cn('flex w-full overflow-hidden rounded-full bg-line', compact ? 'h-1.5' : 'h-2.5')} aria-hidden>

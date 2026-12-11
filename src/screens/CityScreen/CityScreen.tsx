@@ -19,7 +19,7 @@ const CityMap = lazy(() => import('./CityMap'));
 
 const SORTS: Array<{ value: repo.HotelSort; label: string }> = [
   { value: 'best', label: 'Best rated' },
-  { value: 'most_reports', label: 'Most reports' },
+  { value: 'most_reports', label: 'Most ratings' },
   { value: 'most_improved', label: 'Most improved' },
   { value: 'az', label: 'A–Z' },
 ];
@@ -47,7 +47,7 @@ export default function CityScreen() {
       <TopBar title={c?.name ?? 'City'} transparent />
       {c ? (
         <HeroHeader colors={c.gradient} eyebrow={c.state} title={c.name}>
-          <p className="mt-1 text-[15px] opacity-95">{plural(c.hotelCount, 'hotel')} · {plural(c.reportCount, 'report')}</p>
+          <p className="mt-1 text-[15px] opacity-95">{plural(c.hotelCount, 'hotel')} · {plural(c.reportCount, 'rating')}</p>
         </HeroHeader>
       ) : (
         <Skeleton className="h-48 rounded-none" />

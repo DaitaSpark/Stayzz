@@ -26,7 +26,7 @@ export function ResetDemoSheet({ open, onClose }: { open: boolean; onClose: () =
   };
   return (
     <BottomSheet open={open} onClose={onClose} title="Reset demo data?">
-      <p className="mb-4 text-ink-2">This clears your reports, confirmations, tips, saved rooms and points, and restores the demo world.</p>
+      <p className="mb-4 text-ink-2">This clears your ratings, confirmations, tips, saved rooms and points, and restores the demo world.</p>
       <div className="space-y-2">
         <Button block size="lg" variant="danger" loading={busy} onClick={run}>Reset everything</Button>
         <Button block size="lg" variant="ghost" onClick={onClose}>Cancel</Button>

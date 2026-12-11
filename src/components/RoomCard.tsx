@@ -49,7 +49,7 @@ export function RoomCard({ room: s, variant = 'full', hotelName, accent, preferN
           </p>
           <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
             <VerdictBadge verdict={s.verdict} size="sm" />
-            <span className="text-[12px] text-ink-2">{plural(s.reportCount, 'report')}</span>
+            <span className="text-[12px] text-ink-2">{plural(s.reportCount, 'rating')}</span>
           </div>
           {!compact && tags.length > 0 && (
             <div className="mt-2 flex flex-wrap gap-1.5">

@@ -33,7 +33,7 @@ export default function MeScreen() {
         <div className="-mt-1 grid grid-cols-4 gap-2" aria-label="Your stats">
           {stats.data ? (
             <>
-              <StatTile value={stats.data.reports} label="Reports" />
+              <StatTile value={stats.data.reports} label="Ratings" />
               <StatTile value={stats.data.confirmations} label="Confirms" />
               <StatTile value={stats.data.helpful} label="Helpful" />
               <StatTile value={stats.data.cities} label="Cities" />
@@ -45,7 +45,7 @@ export default function MeScreen() {
         <Section title="Badges" to="/me/badges" linkLabel={`All ${badges.length}`}>
           <div className="grid grid-cols-3 gap-2">{shownBadges.map((b) => <BadgeCard key={b.id} badge={b} earned={earned.includes(b.id)} />)}</div>
         </Section>
-        <Section title="My reports" to="/me/reports">
+        <Section title="My ratings" to="/me/reports">
           {!reports.data ? (
             <Skeleton className="h-20 rounded-card" />
           ) : (

@@ -37,10 +37,10 @@ export default function ReportSuccessScreen() {
   return (
     <div className="relative min-h-dvh overflow-hidden px-4 pb-10 pt-12">
       {!reduce && <Confetti />}
-      <h1 className="sr-only">Report submitted</h1>
+      <h1 className="sr-only">Rating submitted</h1>
       <div className="text-center">
         <PartyPopper className="mx-auto h-12 w-12 text-brand" aria-hidden />
-        <p className="mt-3 text-[17px] font-semibold">Thanks! Your report is in.</p>
+        <p className="mt-3 text-[17px] font-semibold">Thanks! Your rating is in.</p>
         <motion.p
           className="tnum font-display text-[64px] font-extrabold leading-none text-brand"
           initial={reduce ? false : { scale: 0.6, opacity: 0 }}
@@ -76,16 +76,16 @@ export default function ReportSuccessScreen() {
       {scheduled ? (
         <p className="mt-5 flex items-start gap-2 rounded-card bg-brand-soft p-4 text-[14px]">
           <CalendarClock className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-          Your report on Room {room?.room.number} is scheduled. It goes live after checkout — we never show who’s in a room.
+          Your rating on Room {room?.room.number} is scheduled. It goes live after checkout — we never show who’s in a room.
         </p>
       ) : (
         <Link to={`/room/${result.report.roomId}`} className="mt-5 flex min-h-[56px] items-center justify-between gap-2 rounded-card bg-surface p-4 font-semibold text-brand shadow-card">
-          See how your report changed Room {room?.room.number}
+          See how your rating changed Room {room?.room.number}
           <ArrowRight className="h-5 w-5 shrink-0" aria-hidden />
         </Link>
       )}
       <div className="mt-6 space-y-2">
-        <Button block size="lg" variant="secondary" onClick={() => navigate('/report', { replace: true })}>Report another room</Button>
+        <Button block size="lg" variant="secondary" onClick={() => navigate('/report', { replace: true })}>Rate another room</Button>
         <Button block size="lg" onClick={() => navigate('/', { replace: true })}>Done</Button>
       </div>
     </div>
