@@ -1,0 +1,52 @@
+import { Suspense, useEffect } from 'react';
+import { Outlet, useLocation } from 'react-router-dom';
+import { TabBar } from '@/components/TabBar';
+import { ToastHost } from '@/components/Toast';
+import { Skeleton } from '@/components/Skeleton';
+import { useSettingsStore } from '@/store/settingsStore';
+import { cn } from '@/lib/cn';
+import { shouldHideTabBar } from '@/lib/routes';
+
+/** Phone-width app column: renders the current screen, tab bar, and toasts. */
+export function AppShell() {
+  const { pathname } = useLocation();
+  const reduceMotion = useSettingsStore((s) => s.reduceMotion);
+  const hideTabBar = shouldHideTabBar(pathname);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return (
+    <div
+      className={cn(
+        'relative mx-auto min-h-[100dvh] max-w-app bg-canvas sm:shadow-[0_0_60px_rgba(20,18,43,0.12)]',
+        reduceMotion && 'reduce-motion',
+      )}
+    >
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-[70] focus:rounded-btn focus:bg-brand focus:px-3 focus:py-2 focus:text-white"
+      >
+        Skip to content
+      </a>
+      <main id="main" className={cn(!hideTabBar && 'pb-28')}>
+        <Suspense fallback={<RouteFallback />}>
+          <Outlet />
+        </Suspense>
+      </main>
+      {!hideTabBar && <TabBar />}
+      <ToastHost raised={!hideTabBar} />
+    </div>
+  );
+}
+
+function RouteFallback() {
+  return (
+    <div className="space-y-4 p-4" role="status" aria-label="Loading">
+      <Skeleton className="h-10 w-2/3" />
+      <Skeleton className="h-40 w-full" />
+      <Skeleton className="h-24 w-full" />
+    </div>
+  );
+}

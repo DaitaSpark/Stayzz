@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-[#E9E7F5] font-sans text-body text-ink antialiased;
+    background-image: radial-gradient(circle at 20% 0%, #ECEAFF 0, transparent 50%),
+      radial-gradient(circle at 100% 100%, #E3F6EE 0, transparent 40%);
+    min-height: 100dvh;
+  }
+  h1, h2, h3 {
+    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  }
+  :focus-visible {
+    outline: 3px solid #5B4BFF;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+  ::placeholder {
+    color: #6E6A8A;
+  }
+}
+
+@layer components {
+  /** Hero header motif: night→brand gradient with a grid of "windows", a few lit. */
+  .hero-windows {
+    background-color: #1E1A4D;
+    background-image:
+      radial-gradient(circle, rgba(255, 214, 107, 0.95) 1.6px, transparent 2px),
+      radial-gradient(circle, rgba(255, 255, 255, 0.16) 1.6px, transparent 2px),
+      linear-gradient(135deg, #1E1A4D 0%, #3A2DD6 70%, #5B4BFF 100%);
+    background-size: 73px 41px, 14px 14px, 100% 100%;
+    background-position: 9px 6px, 0 0, 0 0;
+  }
+  .card {
+    @apply rounded-card bg-surface shadow-card;
+  }
+  .scroll-x {
+    @apply flex gap-3 overflow-x-auto px-4 pb-2;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+  }
+  .scroll-x::-webkit-scrollbar {
+    display: none;
+  }
+  .scroll-x > * {
+    scroll-snap-align: start;
+  }
+  .text-micro-up {
+    @apply text-micro uppercase;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}

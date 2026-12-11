@@ -89,3 +89,12 @@ Rooms with fewer than 3 reports show a small "Low confidence" caption under the 
 
 ## D16 — Deploy after Phase 0
 Render needs `package.json`, a working build and `render.yaml`, which Phase 0 creates. So the Render Blueprint is connected after the first Phase 0 push, not before.
+
+## D17 — Tab bar visibility
+The tab bar shows on browse screens (Explore, Search, City, Hotel, Saved, Activity, Me, Settings). It is **hidden** in the Report flow and Onboarding (per spec), and also on Room and Compare pages, which have their own sticky bottom action bar ("Report this room" / "Copy request"). Stacking two bottom bars would crowd a 390px screen.
+
+## D18 — Stack versions
+React 18, React Router 6, Zustand 4, Framer Motion 11, Tailwind **3** (the spec uses `tailwind.config`; Tailwind 4 drops it), Vite 6, Vitest 3, ESLint 9 flat config. Screens are lazy-loaded per route so the first load stays small. Render builds with Node 20 (set in `render.yaml`).
+
+## D19 — Settings in their own store
+Preferences (units, show photos, reduce motion, onboarded, demo-banner dismissed) live in `settingsStore` (`stayzz:v1:settings`), separate from the user profile, so "Reset demo data" can choose whether to keep them. Reset clears everything except `onboarded`.
