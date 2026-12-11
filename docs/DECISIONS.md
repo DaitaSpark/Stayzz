@@ -133,3 +133,10 @@ The hero rooms are handcrafted and covered by `src/data/world.test.ts`. Current 
 - **Confirm sheet:** for positive tags the second button reads "Not anymore", for negative tags "Fixed now". "Didn't notice" just closes (nothing stored).
 - **Compare:** rows with a numeric value highlight the single best cell (green tint **and** a "★ best" label — not color alone). The bottom CTA copies a polite request for the confidence-weighted best room.
 - **Report timestamps:** report cards show only "Stayed Mon YYYY" — never when the report was posted — so a fresh post can't hint that someone just left a room.
+
+## D28 — Floor plan wraps into bands
+A 36-room floor is 18 columns, about 1,100px wide, so on a phone only a third was visible and 2214/2231 were off-screen. The corridor now **wraps into stacked bands** sized to the screen (5 columns at 390px, more on wider screens). Each band keeps the spec's shape: odd rooms on top, corridor with amenity icons, even rooms below. The whole floor reads at a glance with no horizontal scrolling and no tiny text (tiles stay 56×60 with 13px bold numbers).
+- Keyboard: ←/→ move along a row (wrapping across bands), ↑/↓ cross the corridor then jump to the next/previous band, Home/End jump to the first/last room. Roving tabindex means one Tab stop for the whole plan.
+- Tiles use the AA-safe `good-ink` / `ugly-ink` fills because they carry white text (D9). Each tile pairs color with a verdict icon and has a full accessible name ("Room 2214, Ugly, overall score 17").
+- Corner rooms get a small ◻ marker; the legend line explains it.
+- The default floor is the hotel's best-room floor (22 for the Meridian). Changing floors updates the URL to `/hotel/:id/floor/:n`, so any floor can be deep-linked.
